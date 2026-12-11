@@ -110,7 +110,7 @@ TASK - DELIVER A COMPLETE START 'EM / SIT 'EM MASTER REPORT:
 2. SIT 'EM (bench_players): Every single bench player must be accounted for with a specific, concise reason why they are benched.
 3. INJURED / INACTIVE PLAYERS: Ensure NO players with OUT, IR, or DOUBTFUL tags are in the starting lineup.
 4. START/SIT DILEMMAS (key_flex_decisions): Address the closest 2-3 head-to-head toss-ups (e.g., "Start Player X over Player Y because...").
-5. EMERGENCY STARTING HOLES: If any starting holes are detected above, ensure `lineup_hole_alerts` is populated with clear bench, waiver, and trade recommendations.
+5. EMERGENCY STARTING HOLES: If any starting holes are detected above, address the exact bench replacement or streaming pivot directly in `key_flex_decisions` and the affected players' `reasoning`.
 6. CRITICAL ROSTER LOCK & GAME TIMING MANDATE:
    - Any player marked with `lock_status: "LOCKED_ON_BENCH"` (e.g. played Thursday night) is permanently locked on the bench on ESPN. You MUST NOT place them into `recommended_starters` or recommend starting them under any circumstance!
    - Any player marked with `lock_status: "LOCKED_IN_STARTING_LINEUP"` is permanently locked into the starting lineup on ESPN. You MUST NOT bench them.

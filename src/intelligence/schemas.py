@@ -57,6 +57,33 @@ class StartSitDecision(BaseModel):
     )
 
 
+class SlimStartSitDecision(BaseModel):
+    """Compact LLM output schema for start/sit reasoning without ESPN metadata fields that are enriched deterministically."""
+
+    player_name: str = Field(description="Full name of the player")
+    position: str = Field(description="Player primary position (QB, RB, WR, TE, DST, K)")
+    team: str = Field(description="NFL team abbreviation (e.g., KC, SF)")
+    action: Literal["START", "BENCH"] = Field(description="Recommended action: START or BENCH")
+    confidence: float = Field(
+        ge=0.0, le=1.0, description="Confidence score in the recommendation from 0.0 to 1.0"
+    )
+    floor: float = Field(description="Conservative fantasy point projection under poor game script")
+    ceiling: float = Field(
+        description="Optimistic fantasy point projection under favorable game script"
+    )
+    projected_points: float = Field(description="Base projected fantasy points")
+    reasoning: str = Field(
+        description="Seasoned veteran expert breakdown making the definitive analytical case for why the player must start or sit, synthesizing Vegas totals, matchups, volume, and game script"
+    )
+    game_script_note: Optional[str] = Field(
+        default=None, description="Note on Vegas total, weather, or matchup context"
+    )
+
+    def to_start_sit_decision(self) -> StartSitDecision:
+        """Convert compact LLM decision into full StartSitDecision for downstream ESPN enrichment."""
+        return StartSitDecision(**self.model_dump())
+
+
 class CurrentRosterPlayer(BaseModel):
     """Player on user's current ESPN roster with explicit, actionable start/bench guidance."""
 
@@ -203,6 +230,43 @@ class LineupRecommendation(BaseModel):
         default=None,
         description="Diagnostic error details if deterministic fallback was triggered",
     )
+
+
+class LineupAIResponse(BaseModel):
+    """Focused LLM generation schema for lineup optimization (eliminates ~47% duplicated output tokens overwritten during deterministic ESPN enrichment)."""
+
+    game_theory_strategy: Literal["PROTECT_LEAD", "SEEK_VARIANCE", "BALANCED"] = Field(
+        description="Lineup approach: PROTECT_LEAD (high-floor), SEEK_VARIANCE (high-ceiling underdog), or BALANCED"
+    )
+    strategy_reasoning: str = Field(
+        default="", description="Why this game-theory approach was selected"
+    )
+    opponent_matchup_breakdown: Optional[str] = Field(
+        default=None,
+        description="Seasoned veteran coach breakdown analyzing how this lineup counters the specific opponent roster and exploits matchup edges",
+    )
+    recommended_starters: list[SlimStartSitDecision] = Field(
+        default_factory=list, description="Recommended starting lineup players"
+    )
+    bench_players: list[SlimStartSitDecision] = Field(
+        default_factory=list, description="Recommended bench players"
+    )
+    key_flex_decisions: list[str] = Field(
+        default_factory=list, description="Key toss-ups and flex selection explanations"
+    )
+
+    def to_lineup_recommendation(self, league_id: int, week: int) -> LineupRecommendation:
+        """Hydrate a LineupRecommendation skeleton ready for enrich_lineup_recommendation_with_espn_status()."""
+        return LineupRecommendation(
+            league_id=league_id,
+            week=week,
+            game_theory_strategy=self.game_theory_strategy,
+            strategy_reasoning=self.strategy_reasoning,
+            opponent_matchup_breakdown=self.opponent_matchup_breakdown,
+            recommended_starters=[s.to_start_sit_decision() for s in self.recommended_starters],
+            bench_players=[b.to_start_sit_decision() for b in self.bench_players],
+            key_flex_decisions=list(self.key_flex_decisions),
+        )
 
 
 class WaiverRecommendation(BaseModel):

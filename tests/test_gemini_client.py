@@ -154,26 +154,11 @@ def test_negotiate_active_model_upgrades_when_target_available():
     assert diag["candidates"]["gemini-2.5-pro"]["available"] is True
 
 
-def test_negotiate_active_model_selects_hydrogen_then_neon_then_preview_when_argon_is_404():
-    """Verify fallback priority: gemini-4-argon -> gemini-4-hydrogen -> gemini-4-neon -> gemini-3.1-pro-preview."""
-    class HydrogenFallbackModels:
-        def generate_content(self, model, contents, config=None):
-            if model == "gemini-4-argon":
-                raise ConnectionError("404 Publisher model not found")
-            return MockModelResponse("ok")
-
-    class HydrogenFallbackClient:
-        models = HydrogenFallbackModels()
-
-    selected, diag = negotiate_active_model(force=True, mock_client=HydrogenFallbackClient())
-    assert selected == "gemini-4-hydrogen"
-    assert diag["auto_upgrade_active"] is True
-    assert diag["candidates"]["gemini-4-argon"]["available"] is False
-    assert diag["candidates"]["gemini-4-hydrogen"]["available"] is True
-
+def test_negotiate_active_model_selects_neon_then_hydrogen_then_preview_when_argon_is_404():
+    """Verify fallback priority: gemini-4-argon -> gemini-4-neon -> gemini-4-hydrogen -> gemini-3.1-pro-preview."""
     class NeonFallbackModels:
         def generate_content(self, model, contents, config=None):
-            if model in ("gemini-4-argon", "gemini-4-hydrogen"):
+            if model == "gemini-4-argon":
                 raise ConnectionError("404 Publisher model not found")
             return MockModelResponse("ok")
 
@@ -184,8 +169,23 @@ def test_negotiate_active_model_selects_hydrogen_then_neon_then_preview_when_arg
     assert selected == "gemini-4-neon"
     assert diag["auto_upgrade_active"] is True
     assert diag["candidates"]["gemini-4-argon"]["available"] is False
-    assert diag["candidates"]["gemini-4-hydrogen"]["available"] is False
     assert diag["candidates"]["gemini-4-neon"]["available"] is True
+
+    class HydrogenFallbackModels:
+        def generate_content(self, model, contents, config=None):
+            if model in ("gemini-4-argon", "gemini-4-neon"):
+                raise ConnectionError("404 Publisher model not found")
+            return MockModelResponse("ok")
+
+    class HydrogenFallbackClient:
+        models = HydrogenFallbackModels()
+
+    selected, diag = negotiate_active_model(force=True, mock_client=HydrogenFallbackClient())
+    assert selected == "gemini-4-hydrogen"
+    assert diag["auto_upgrade_active"] is True
+    assert diag["candidates"]["gemini-4-argon"]["available"] is False
+    assert diag["candidates"]["gemini-4-neon"]["available"] is False
+    assert diag["candidates"]["gemini-4-hydrogen"]["available"] is True
 
     class PreviewFallbackModels:
         def generate_content(self, model, contents, config=None):
@@ -200,8 +200,8 @@ def test_negotiate_active_model_selects_hydrogen_then_neon_then_preview_when_arg
     assert selected == "gemini-3.1-pro-preview"
     assert diag["auto_upgrade_active"] is True
     assert diag["candidates"]["gemini-4-argon"]["available"] is False
-    assert diag["candidates"]["gemini-4-hydrogen"]["available"] is False
     assert diag["candidates"]["gemini-4-neon"]["available"] is False
+    assert diag["candidates"]["gemini-4-hydrogen"]["available"] is False
     assert diag["candidates"]["gemini-3.1-pro-preview"]["available"] is True
 
 
@@ -346,51 +346,30 @@ def test_resolve_thinking_config_unconstrained_default(monkeypatch):
 
 
 def test_resolve_thinking_config_env_override(monkeypatch):
-    """Test that resolve_thinking_config respects GEMINI_THINKING_BUDGET for Gemini 3, and returns None for Gemini 4."""
+    """Test thinking config: GEMINI_THINKING_BUDGET for Gemini 3, MEDIUM default for Neon/Carbon, None for Argon/Hydrogen unless GEMINI_THINKING_LEVEL is set."""
+    from google.genai import types
+
     from src.intelligence.gemini_client import resolve_thinking_config
+
+    monkeypatch.delenv("GEMINI_THINKING_LEVEL", raising=False)
     monkeypatch.setenv("GEMINI_THINKING_BUDGET", "4096")
     cfg = resolve_thinking_config("gemini-3.1-pro-preview")
     assert cfg is not None
     assert cfg.thinking_budget == 4096
-    assert resolve_thinking_config("gemini-4-neon") is None
     assert resolve_thinking_config("gemini-4-argon") is None
     assert resolve_thinking_config("gemini-4-hydrogen") is None
+    neon_cfg = resolve_thinking_config("gemini-4-neon")
+    assert neon_cfg is not None
+    assert neon_cfg.thinking_level == types.ThinkingLevel.MEDIUM
+
+    monkeypatch.setenv("GEMINI_THINKING_LEVEL", "LOW")
+    argon_override = resolve_thinking_config("gemini-4-argon")
+    assert argon_override is not None
+    assert argon_override.thinking_level == types.ThinkingLevel.LOW
 
 
-def test_in_flight_failover_neon_to_argon():
-    """Verify in-flight failover from gemini-4-neon routes to gemini-4-argon first."""
-    calls = []
-
-    class NeonFailoverModels:
-        def generate_content(self, model, contents, config=None):
-            calls.append(model)
-            if model == "gemini-4-neon":
-                raise RuntimeError("503 Service Unavailable")
-            return MockModelResponse('{"verdict": "ARGON_OK", "score": 88.0}')
-
-    class NeonFailoverClient:
-        models = NeonFailoverModels()
-
-    client = GeminiIntelligenceClient(model="gemini-4-neon", mock_client=NeonFailoverClient())
-    res = client.generate_structured("test prompt", DummySchema)
-    assert res.verdict == "ARGON_OK"
-    assert calls == ["gemini-4-neon", "gemini-4-argon"]
-    assert client.model == "gemini-4-argon"
-
-
-def test_build_models_to_try_full_chain_for_argon():
-    """Verify the complete in-flight failover ladder for the primary model (gemini-4-argon)."""
-    client = GeminiIntelligenceClient(model="gemini-4-argon", mock_client=object())
-    assert client._build_models_to_try() == [
-        "gemini-4-argon",
-        "gemini-4-hydrogen",
-        "gemini-3.1-pro-preview",
-        "gemini-2.5-pro",
-    ]
-
-
-def test_in_flight_failover_argon_to_hydrogen():
-    """Verify in-flight failover from gemini-4-argon routes to gemini-4-hydrogen first."""
+def test_in_flight_failover_argon_to_neon():
+    """Verify in-flight failover from gemini-4-argon routes to gemini-4-neon first."""
     calls = []
 
     class ArgonFailoverModels:
@@ -398,16 +377,63 @@ def test_in_flight_failover_argon_to_hydrogen():
             calls.append(model)
             if model == "gemini-4-argon":
                 raise RuntimeError("503 Service Unavailable")
-            return MockModelResponse('{"verdict": "HYDROGEN_OK", "score": 91.5}')
+            return MockModelResponse('{"verdict": "NEON_OK", "score": 91.5}')
 
     class ArgonFailoverClient:
         models = ArgonFailoverModels()
 
     client = GeminiIntelligenceClient(model="gemini-4-argon", mock_client=ArgonFailoverClient())
     res = client.generate_structured("test prompt", DummySchema)
-    assert res.verdict == "HYDROGEN_OK"
+    assert res.verdict == "NEON_OK"
     assert res.score == 91.5
-    assert calls == ["gemini-4-argon", "gemini-4-hydrogen"]
+    assert calls == ["gemini-4-argon", "gemini-4-neon"]
+    assert client.model == "gemini-4-neon"
+
+
+def test_build_models_to_try_full_chain_for_argon():
+    """Verify the complete in-flight failover ladder for the primary model (gemini-4-argon)."""
+    client = GeminiIntelligenceClient(model="gemini-4-argon", mock_client=object())
+    assert client._build_models_to_try() == [
+        "gemini-4-argon",
+        "gemini-4-neon",
+        "gemini-4-hydrogen",
+        "gemini-3.1-pro-preview",
+        "gemini-3.8-flash",
+        "gemini-2.5-pro",
+    ]
+
+
+def test_in_flight_failover_neon_to_hydrogen():
+    """Verify in-flight failover from gemini-4-neon routes to gemini-4-hydrogen next."""
+    calls = []
+
+    class NeonFailoverModels:
+        def generate_content(self, model, contents, config=None):
+            calls.append(model)
+            if model == "gemini-4-neon":
+                raise RuntimeError("503 Service Unavailable")
+            return MockModelResponse('{"verdict": "HYDROGEN_OK", "score": 88.0}')
+
+    class NeonFailoverClient:
+        models = NeonFailoverModels()
+
+    client = GeminiIntelligenceClient(model="gemini-4-neon", mock_client=NeonFailoverClient())
+    res = client.generate_structured("test prompt", DummySchema)
+    assert res.verdict == "HYDROGEN_OK"
+    assert res.score == 88.0
+    assert calls == ["gemini-4-neon", "gemini-4-hydrogen"]
     assert client.model == "gemini-4-hydrogen"
+
+
+def test_resolve_timeout_ms_default_and_env_override(monkeypatch):
+    """Test resolve_timeout_ms defaults to 180_000ms and honors GEMINI_TIMEOUT_MS override."""
+    from src.intelligence.gemini_client import DEFAULT_REQUEST_TIMEOUT_MS, resolve_timeout_ms
+
+    monkeypatch.delenv("GEMINI_TIMEOUT_MS", raising=False)
+    assert DEFAULT_REQUEST_TIMEOUT_MS == 180_000
+    assert resolve_timeout_ms() == 180_000
+
+    monkeypatch.setenv("GEMINI_TIMEOUT_MS", "90000")
+    assert resolve_timeout_ms() == 90_000
 
 

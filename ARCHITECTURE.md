@@ -89,11 +89,11 @@ flowchart TB
 
     subgraph External_Services ["🌐 External APIs & Upstream Providers"]
         Gemini_4_Argon["gemini-4-argon<br/>(Vertex Global — Primary Active)"]
-        Gemini_4_Hydrogen["gemini-4-hydrogen<br/>(Vertex Global — High-Speed Fallback)"]
-        Gemini_4_Neon["gemini-4-neon<br/>(Vertex Global — Reasoning Fallback)"]
-        Gemini_31_Preview["gemini-3.1-pro-preview<br/>(Vertex Global — Pro Fallback)"]
-        Gemini_38_Flash["gemini-3.8-flash<br/>(Vertex Global — Flash Fallback)"]
-        Gemini_25_Pro["gemini-2.5-pro<br/>(Stable GA Fallback)"]
+        Gemini_4_Neon["gemini-4-neon<br/>(Vertex Global — 1st Fallback, MEDIUM)"]
+        Gemini_4_Hydrogen["gemini-4-hydrogen<br/>(Vertex Global — 2nd Fallback)"]
+        Gemini_31_Preview["gemini-3.1-pro-preview<br/>(Vertex Global — 3rd Fallback)"]
+        Gemini_38_Flash["gemini-3.8-flash<br/>(Vertex Global — 4th Fallback)"]
+        Gemini_25_Pro["gemini-2.5-pro<br/>(Legacy GA Fallback)"]
         SendGrid_API["SendGrid v3 Mail API<br/>(api.sendgrid.com)"]
         Odds_API["ESPN Scoreboard API<br/>(Vegas Spreads & Totals)"]
         Weather_API["Open-Meteo Weather API"]
@@ -123,8 +123,8 @@ flowchart TB
 
     %% Model Negotiation Ladder
     ModelNegotiator -->|"probe 1st"| Gemini_4_Argon
-    ModelNegotiator -->|"probe 2nd"| Gemini_4_Hydrogen
-    ModelNegotiator -->|"probe 3rd"| Gemini_4_Neon
+    ModelNegotiator -->|"probe 2nd"| Gemini_4_Neon
+    ModelNegotiator -->|"probe 3rd"| Gemini_4_Hydrogen
     ModelNegotiator -->|"probe 4th"| Gemini_31_Preview
     ModelNegotiator -->|"probe 5th"| Gemini_38_Flash
     ModelNegotiator -->|"stable fallback"| Gemini_25_Pro
@@ -186,8 +186,8 @@ flowchart LR
 
     subgraph AILayer ["🧠 Gemini Model Ladder"]
         G4A["gemini-4-argon (Primary)"]
+        G4N["gemini-4-neon (MEDIUM)"]
         G4H["gemini-4-hydrogen"]
-        G4N["gemini-4-neon"]
         G31P["gemini-3.1-pro-preview"]
         G38F["gemini-3.8-flash"]
         G25["gemini-2.5-pro"]
@@ -211,9 +211,9 @@ flowchart LR
     Weather --> Agent
 
     Agent <-->|"Pydantic JSON Schema"| AILayer
-    G4A -.->|"failover"| G4H
-    G4H -.->|"probe"| G4N
-    G4N -.->|"failover"| G31P
+    G4A -.->|"failover"| G4N
+    G4N -.->|"failover"| G4H
+    G4H -.->|"failover"| G31P
     G31P -.->|"probe"| G38F
     G38F -.->|"probe"| G25
 
@@ -327,12 +327,12 @@ flowchart LR
 * **Dynamic Model Negotiation (`negotiate_active_model()`):**
   * At startup and on-demand via `/health/models?force=true`, probes each model in the preference ladder:
     1. `gemini-4-argon` (Primary Target — Vertex AI Native Thinking)
-    2. `gemini-4-hydrogen` (Gemini 4 high-speed fallback)
-    3. `gemini-4-neon` (Gemini 4 reasoning fallback)
-    4. `gemini-3.1-pro-preview` (Pro reasoning fallback)
-    5. `gemini-3.8-flash` (Flash fallback)
-    6. `gemini-2.5-pro` (Stable GA fallback)
-  * In-flight failover per request: `gemini-4-argon` → `gemini-4-hydrogen` → `gemini-3.1-pro-preview` → `gemini-2.5-pro`.
+    2. `gemini-4-neon` (1st Failover — Carbon-derived Gemini 4 with `MEDIUM` thinking level)
+    3. `gemini-4-hydrogen` (2nd Failover — High-speed Gemini 4)
+    4. `gemini-3.1-pro-preview` (3rd Failover — Pro reasoning backup)
+    5. `gemini-3.8-flash` (4th Failover — Flash backup)
+    6. `gemini-2.5-pro` (Legacy GA fallback)
+  * In-flight failover per request (with 180s per-attempt HTTP timeout): `gemini-4-argon` → `gemini-4-neon` → `gemini-4-hydrogen` → `gemini-3.1-pro-preview` → `gemini-3.8-flash` → `gemini-2.5-pro`.
   * Result cached in `_NEGOTIATED_MODEL`. Interactive 🧠 Brain Badge in the UI displays the active model with color-coded status (green = target, amber = fallback).
 * **429 Exponential Backoff Retry:**
   * Rate-limit errors (HTTP 429 / `RESOURCE_EXHAUSTED`) trigger up to 3 retries with exponential backoff (5s → 10s → 20s) before failing over to the next model in the ladder.

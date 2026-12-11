@@ -400,3 +400,65 @@ def test_optimize_lineup_injects_stats_and_dvp_into_gemini(monkeypatch):
     assert "99.2%" in mahomes_data["snap_pct"]
     assert mahomes_data["red_zone_opps"] == 2
 
+
+def test_optimize_lineup_uses_slim_ai_response_schema():
+    """Verify optimize_lineup requests compact LineupAIResponse and hydrates full enriched LineupRecommendation."""
+    from unittest.mock import MagicMock
+
+    from src.intelligence.schemas import (
+        LineupAIResponse,
+        LineupRecommendation,
+        SlimStartSitDecision,
+    )
+
+    base_roster = _create_mock_roster(num_rb=2, num_wr=3)
+    roster = ParsedRoster(
+        team_name=base_roster.team_name,
+        players=base_roster.players,
+        starters=[p for p in base_roster.players if p.name != "WR_2"],
+        bench=[p for p in base_roster.players if p.name == "WR_2"],
+    )
+    slim_payload = LineupAIResponse(
+        game_theory_strategy="BALANCED",
+        strategy_reasoning="Balanced approach",
+        opponent_matchup_breakdown="Strong matchup at QB and WR.",
+        recommended_starters=[
+            SlimStartSitDecision(
+                player_name="Patrick Mahomes",
+                position="QB",
+                team="KC",
+                action="START",
+                confidence=0.95,
+                floor=18.0,
+                ceiling=28.0,
+                projected_points=22.0,
+                reasoning="Elite home favorite QB.",
+            )
+        ],
+        bench_players=[
+            SlimStartSitDecision(
+                player_name="WR_2",
+                position="WR",
+                team="DAL",
+                action="BENCH",
+                confidence=0.80,
+                floor=6.0,
+                ceiling=14.0,
+                projected_points=9.5,
+                reasoning="Out-projected in flex.",
+            )
+        ],
+        key_flex_decisions=["Start WR_0/WR_1 over WR_2"],
+    )
+
+    mock_client = MagicMock()
+    mock_client.model = "gemini-4-argon"
+    mock_client.generate_structured.return_value = slim_payload
+
+    rec = optimize_lineup(PNA_2026, 1, roster, client=mock_client)
+    assert isinstance(rec, LineupRecommendation)
+    assert rec.intelligence_backend == "gemini-4-argon"
+    assert len(rec.current_lineup) > 0
+    assert len(rec.current_bench) > 0
+    assert mock_client.generate_structured.call_args.kwargs["response_schema"] is LineupAIResponse
+

@@ -324,3 +324,103 @@ def test_is_past_week_forces_final_status():
     assert report.completed_starters_count == 2
 
 
+def test_recap_strips_bench_players_from_game_balls_and_busts():
+    """Verify benched players hallucinated into game_balls or busts by AI are removed while starters stay."""
+    from src.intelligence.schemas import RecapPlayerPerformance
+
+    starters = [
+        _create_mock_player("Drake London", "WR", "WR", 24.5, 14.0, played=True),
+        _create_mock_player("Joe Burrow", "QB", "QB", 8.2, 22.0, played=True),
+    ]
+    bench = [
+        _create_mock_player("Khalil Shakir", "WR", "BE", 20.0, 11.0, played=True),
+        _create_mock_player("Dalton Kincaid", "TE", "BE", 3.0, 10.0, played=True),
+    ]
+    user_roster = ParsedRoster(
+        team_name="Mad Dawg",
+        players=starters + bench,
+        starters=starters,
+        bench=bench,
+        ir=[],
+    )
+    matchup = MatchupData(
+        week=13,
+        your_team=user_roster,
+        opponent_team=None,
+        your_projected=36.0,
+        opp_projected=30.0,
+        projected_margin=6.0,
+        is_favorite=True,
+        your_score=32.7,
+        opp_score=28.0,
+    )
+
+    mock_client = MagicMock()
+    mock_client.model = "gemini-4-hydrogen"
+    mock_client.generate_structured.return_value = WeeklyRecapReport(
+        league_id=PNA_2026.league_id,
+        league_name=PNA_2026.name,
+        week=13,
+        matchup_status="FINAL",
+        result="WIN",
+        user_team_name="Mad Dawg",
+        user_score=32.7,
+        user_projected=36.0,
+        opponent_team_name="Rival",
+        opponent_score=28.0,
+        opponent_projected=30.0,
+        score_margin=4.7,
+        optimal_lineup_points=52.7,
+        points_left_on_bench=20.0,
+        coach_game_summary="Held on for the win.",
+        game_balls=[
+            RecapPlayerPerformance(
+                player_name="Drake London",
+                position="WR",
+                team="ATL",
+                slot="WR",
+                projected_points=14.0,
+                actual_points=24.5,
+                point_differential=10.5,
+                verdict_comment="Dominated",
+            ),
+            RecapPlayerPerformance(
+                player_name="Khalil Shakir",
+                position="WR",
+                team="BUF",
+                slot="BE",
+                projected_points=11.0,
+                actual_points=20.0,
+                point_differential=9.0,
+                verdict_comment="Bench boom",
+            ),
+        ],
+        busts=[
+            RecapPlayerPerformance(
+                player_name="Joe Burrow",
+                position="QB",
+                team="CIN",
+                slot="QB",
+                projected_points=22.0,
+                actual_points=8.2,
+                point_differential=-13.8,
+                verdict_comment="Flat game",
+            ),
+            RecapPlayerPerformance(
+                player_name="Dalton Kincaid",
+                position="TE",
+                team="BUF",
+                slot="BE",
+                projected_points=10.0,
+                actual_points=3.0,
+                point_differential=-7.0,
+                verdict_comment="On bench",
+            ),
+        ],
+    )
+
+    report = generate_weekly_recap(PNA_2026, 13, matchup, client=mock_client, is_past_week=True)
+    assert [g.player_name for g in report.game_balls] == ["Drake London"]
+    assert [b.player_name for b in report.busts] == ["Joe Burrow"]
+
+

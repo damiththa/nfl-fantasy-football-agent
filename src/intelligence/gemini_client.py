@@ -25,14 +25,16 @@ T = TypeVar("T", bound=BaseModel)
 MAX_RETRIES_429 = 2
 INITIAL_BACKOFF_SECONDS = 1.0
 BACKOFF_MULTIPLIER = 1.5
+DEFAULT_REQUEST_TIMEOUT_MS = 180_000  # 180s per-model timeout so stalled calls fail over inside Cloud Run's 600s limit
+VALIDATION_TIMEOUT_MS = 20_000        # 20s timeout for lightweight /health/models probes
 
 PREFERRED_MODELS: list[str] = [
     "gemini-4-argon",          # Primary frontier Gemini 4 deep-reasoning model (Vertex AI `global`)
-    "gemini-4-hydrogen",       # Secondary frontier Gemini 4 high-speed model (Vertex AI `global`)
-    "gemini-4-neon",           # Tertiary frontier Gemini 4 reasoning model (Vertex AI `global`)
-    "gemini-3.1-pro-preview",  # Pro reasoning backup (Vertex AI `global`)
-    "gemini-3.8-flash",        # High-speed Gemini 3.8 backup (Vertex AI `global`)
-    "gemini-2.5-pro",          # Stable GA fallback
+    "gemini-4-neon",           # 1st failover: Carbon-derived frontier Gemini 4 model (Vertex AI `global`)
+    "gemini-4-hydrogen",       # 2nd failover: High-speed Gemini 4 model (Vertex AI `global`)
+    "gemini-3.1-pro-preview",  # 3rd failover: Pro reasoning backup (Vertex AI `global`)
+    "gemini-3.8-flash",        # 4th failover: High-speed Gemini 3.8 GA backup (Vertex AI `global`)
+    "gemini-2.5-pro",          # Legacy GA fallback
 ]
 
 # Gemini 3.x preview models are only served from the Vertex AI `global` location
@@ -55,16 +57,37 @@ def resolve_temperature(model_id: str, requested: float) -> float:
     return requested
 
 
+def resolve_timeout_ms() -> int:
+    """Return per-request HTTP timeout in milliseconds for Gemini SDK calls."""
+    raw = os.environ.get("GEMINI_TIMEOUT_MS")
+    if raw:
+        try:
+            val = int(raw)
+            if val > 0:
+                return val
+        except ValueError:
+            pass
+    return DEFAULT_REQUEST_TIMEOUT_MS
+
+
 def resolve_thinking_config(model_id: str) -> Optional[types.ThinkingConfig]:
     """Return thinking configuration tailored for the model.
 
-    Gemini 4 models (e.g. gemini-4-neon, gemini-4-argon) do not support integer thinking_budget
-    and raise 400 INVALID_ARGUMENT if thinking_budget is passed; they manage
-    thinking natively when thinking_config is None.
+    Gemini 4 models do not support integer thinking_budget and raise 400 INVALID_ARGUMENT
+    if thinking_budget is passed. Instead they use thinking_level when constrained:
+    - GEMINI_THINKING_LEVEL env override applies if set to MINIMAL/LOW/MEDIUM/HIGH.
+    - gemini-4-neon and gemini-4-carbon default to MEDIUM to prevent 504 DEADLINE_EXCEEDED
+      on large league-wide prompts while preserving full reasoning quality.
+    - gemini-4-argon and gemini-4-hydrogen manage thinking natively when None.
     For Gemini 3/2.5 models, if GEMINI_THINKING_BUDGET is explicitly set in the
     environment, that budget will be applied.
     """
     if model_id.startswith("gemini-4"):
+        level_env = (os.environ.get("GEMINI_THINKING_LEVEL") or "").strip().upper()
+        if level_env in ("MINIMAL", "LOW", "MEDIUM", "HIGH"):
+            return types.ThinkingConfig(thinking_level=level_env)
+        if model_id in ("gemini-4-neon", "gemini-4-carbon"):
+            return types.ThinkingConfig(thinking_level="MEDIUM")
         return None
     budget_env = os.environ.get("GEMINI_THINKING_BUDGET")
     if budget_env:
@@ -223,10 +246,14 @@ class GeminiIntelligenceClient:
             logger.info(
                 "Connecting to Gemini via Vertex AI in project %s (location: %s)", project, location
             )
-            self._client = genai.Client(vertexai=True, project=project, location=location)
+            timeout_options = types.HttpOptions(timeout=resolve_timeout_ms())
+            self._client = genai.Client(
+                vertexai=True, project=project, location=location, http_options=timeout_options
+            )
         else:
             resolved_key = api_key or get_gemini_api_key()
-            self._client = genai.Client(api_key=resolved_key)
+            timeout_options = types.HttpOptions(timeout=resolve_timeout_ms())
+            self._client = genai.Client(api_key=resolved_key, http_options=timeout_options)
         self.last_validation_error: Optional[str] = None
 
     @staticmethod
@@ -238,19 +265,12 @@ class GeminiIntelligenceClient:
     def _build_models_to_try(self) -> list[str]:
         """Build ordered list of models for in-flight failover."""
         models_to_try = [self.model]
-        if self.model == "gemini-4-argon":
-            fallbacks: tuple[str, ...] = (
-                "gemini-4-hydrogen",
-                "gemini-3.1-pro-preview",
-                PREFERRED_MODELS[-1],
-            )
-        elif self.model == "gemini-4-neon":
-            fallbacks = (
-                "gemini-4-argon",
-                "gemini-4-hydrogen",
-                "gemini-3.1-pro-preview",
-                PREFERRED_MODELS[-1],
-            )
+        if self.model.startswith("gemini-4"):
+            if self.model in PREFERRED_MODELS:
+                idx = PREFERRED_MODELS.index(self.model)
+                fallbacks: tuple[str, ...] = tuple(PREFERRED_MODELS[idx + 1 :])
+            else:
+                fallbacks = tuple(PREFERRED_MODELS)
         else:
             fallbacks = ("gemini-3.1-pro-preview", PREFERRED_MODELS[-1])
         for fallback in fallbacks:
@@ -418,6 +438,7 @@ class GeminiIntelligenceClient:
             config = types.GenerateContentConfig(
                 temperature=0.1,
                 max_output_tokens=500,
+                http_options=types.HttpOptions(timeout=VALIDATION_TIMEOUT_MS),
             )
             response = self._client.models.generate_content(
                 model=self.model,

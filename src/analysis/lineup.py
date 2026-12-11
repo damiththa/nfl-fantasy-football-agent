@@ -30,6 +30,7 @@ from src.intelligence.gemini_client import GeminiIntelligenceClient
 from src.intelligence.prompts import format_lineup_prompt
 from src.intelligence.schemas import (
     CurrentRosterPlayer,
+    LineupAIResponse,
     LineupHoleAlert,
     LineupRecommendation,
     StartSitDecision,
@@ -1307,7 +1308,12 @@ def optimize_lineup(
         )
 
         try:
-            rec = client.generate_structured(prompt=prompt, response_schema=LineupRecommendation)
+            raw_rec = client.generate_structured(prompt=prompt, response_schema=LineupAIResponse)
+            rec = (
+                raw_rec
+                if isinstance(raw_rec, LineupRecommendation)
+                else raw_rec.to_lineup_recommendation(league_id=league.league_id, week=week)
+            )
 
             # Code-level safety guard 1: zero-tolerance for OUT, IR, or DOUBTFUL starters
             out_player_names = {

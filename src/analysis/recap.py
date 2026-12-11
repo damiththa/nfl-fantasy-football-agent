@@ -360,8 +360,22 @@ def generate_weekly_recap(
             report.optimal_lineup_points = optimal_pts
             report.points_left_on_bench = pts_left_on_bench
             report.generated_at = timestamp_str
-            report.intelligence_backend = client.model
+            report.intelligence_backend = (
+                client.model
+                if isinstance(getattr(client, "model", None), str)
+                else "gemini-4-argon"
+            )
             report.fallback_reason = None
+
+            # Never award Game Balls or Busts to benched players
+            bench_names = {p.name.lower() for p in user_roster.bench}
+            if bench_names:
+                report.game_balls = [
+                    g for g in report.game_balls if g.player_name.lower() not in bench_names
+                ]
+                report.busts = [
+                    b for b in report.busts if b.player_name.lower() not in bench_names
+                ]
 
             # Safety guard: ensure NO unplayed players ever enter busts or missed_opportunities
             if matchup_status == "IN_PROGRESS":

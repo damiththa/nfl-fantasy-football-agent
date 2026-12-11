@@ -12,8 +12,10 @@ from src.intelligence.prompts import (
     format_waiver_prompt,
 )
 from src.intelligence.schemas import (
+    LineupAIResponse,
     LineupRecommendation,
     MatchupReport,
+    SlimStartSitDecision,
     StartSitDecision,
     TradeEvaluation,
     WaiverRecommendation,
@@ -28,7 +30,9 @@ __all__ = [
     "format_trade_prompt",
     "format_matchup_prompt",
     "StartSitDecision",
+    "SlimStartSitDecision",
     "LineupRecommendation",
+    "LineupAIResponse",
     "WaiverRecommendation",
     "WaiverReport",
     "TradeEvaluation",

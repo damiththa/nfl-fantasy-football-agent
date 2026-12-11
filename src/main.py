@@ -1946,7 +1946,7 @@ def health_models(force: bool = False) -> dict[str, Any]:
 def health_check(check_gemini: bool = False) -> dict[str, Any]:
     """Health check endpoint confirming service status and configuration."""
     gemini_info = check_gemini_connectivity(force=check_gemini)
-    active_model, diag = negotiate_active_model(force=False)
+    active_model, diag = negotiate_active_model(force=False, probe_all=False)
     return {
         "status": "healthy",
         "season": get_current_season(),
