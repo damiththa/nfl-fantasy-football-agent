@@ -26,7 +26,7 @@ MAX_RETRIES_429 = 2
 INITIAL_BACKOFF_SECONDS = 1.0
 BACKOFF_MULTIPLIER = 1.5
 DEFAULT_REQUEST_TIMEOUT_MS = 180_000  # 180s per-model timeout so stalled calls fail over inside Cloud Run's 600s limit
-VALIDATION_TIMEOUT_MS = 20_000        # 20s timeout for lightweight /health/models probes
+VALIDATION_TIMEOUT_MS = 60_000        # 60s timeout for lightweight /health/models probes
 
 PREFERRED_MODELS: list[str] = [
     "gemini-4-argon",          # Primary frontier Gemini 4 deep-reasoning model (Vertex AI `global`)
@@ -435,9 +435,15 @@ class GeminiIntelligenceClient:
             True if the model is reachable and generates content, False otherwise.
         """
         try:
+            probe_thinking = (
+                types.ThinkingConfig(thinking_level="LOW")
+                if self.model.startswith("gemini-4")
+                else None
+            )
             config = types.GenerateContentConfig(
-                temperature=0.1,
+                temperature=resolve_temperature(self.model, 0.1),
                 max_output_tokens=500,
+                thinking_config=probe_thinking,
                 http_options=types.HttpOptions(timeout=VALIDATION_TIMEOUT_MS),
             )
             response = self._client.models.generate_content(

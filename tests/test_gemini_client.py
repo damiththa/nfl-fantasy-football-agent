@@ -437,3 +437,20 @@ def test_resolve_timeout_ms_default_and_env_override(monkeypatch):
     assert resolve_timeout_ms() == 90_000
 
 
+def test_validate_model_uses_low_thinking_for_gemini_4():
+    """Verify validate_model sets temperature=1.0 and LOW thinking_level on Gemini 4 probes."""
+    from google.genai import types
+
+    mock_sdk = MockGenaiClient("pong")
+    client_g4 = GeminiIntelligenceClient(model="gemini-4-hydrogen", mock_client=mock_sdk)
+    assert client_g4.validate_model() is True
+    assert mock_sdk.models.last_config.temperature == 1.0
+    assert mock_sdk.models.last_config.thinking_config is not None
+    assert mock_sdk.models.last_config.thinking_config.thinking_level == types.ThinkingLevel.LOW
+
+    client_25 = GeminiIntelligenceClient(model="gemini-2.5-pro", mock_client=mock_sdk)
+    assert client_25.validate_model() is True
+    assert mock_sdk.models.last_config.temperature == 0.1
+    assert mock_sdk.models.last_config.thinking_config is None
+
+
