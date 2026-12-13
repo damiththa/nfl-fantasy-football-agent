@@ -42,7 +42,7 @@ from src.intelligence.gemini_client import (
     GeminiIntelligenceClient,
     negotiate_active_model,
 )
-from src.notifications.email import send_digest_email, send_error_alert_email
+from src.notifications.email import is_email_enabled, send_digest_email, send_error_alert_email
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("fantasy_agent")
@@ -1960,6 +1960,7 @@ def health_check(check_gemini: bool = False) -> dict[str, Any]:
         "auto_upgrade_enabled": True,
         "auto_upgrade_active": diag.get("auto_upgrade_active", False),
         "gemini_status": gemini_info["status"],
+        "email_notifications": "enabled" if is_email_enabled() else "paused",
         "leagues": [
             {
                 "id": cfg.league_id,

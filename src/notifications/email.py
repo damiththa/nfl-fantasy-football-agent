@@ -36,6 +36,12 @@ def _now_et() -> datetime:
     return now_et()
 
 
+def is_email_enabled() -> bool:
+    """Return False when SendGrid notifications are explicitly paused via SENDGRID_ENABLED."""
+    val = os.environ.get("SENDGRID_ENABLED", "true").strip().lower()
+    return val not in ("false", "0", "no", "off", "disabled", "paused")
+
+
 def _get_sendgrid_key() -> str | None:
     """Fetch SendGrid API key from environment (injected via Secret Manager on Cloud Run)."""
     key = os.environ.get("SENDGRID_API_KEY")
@@ -818,6 +824,13 @@ def send_digest_email(
     Returns:
         True if email sent successfully, False otherwise.
     """
+    if not is_email_enabled():
+        logger.info(
+            "⏸️ SendGrid email notifications paused (SENDGRID_ENABLED=false) — skipping '%s' digest.",
+            job_type,
+        )
+        return False
+
     api_key = _get_sendgrid_key()
     if not api_key:
         return False
@@ -872,6 +885,13 @@ def send_digest_email(
 
 def send_error_alert_email(job_type: str, error_detail: str) -> bool:
     """Send an immediate critical alert email when an automated routine fails."""
+    if not is_email_enabled():
+        logger.info(
+            "⏸️ SendGrid email notifications paused (SENDGRID_ENABLED=false) — skipping '%s' error alert.",
+            job_type,
+        )
+        return False
+
     api_key = _get_sendgrid_key()
     if not api_key:
         return False

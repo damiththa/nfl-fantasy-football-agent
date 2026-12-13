@@ -247,6 +247,19 @@ class TestSendDigestEmail:
             result = send_digest_email("weekly_analysis", {"PNA": {}})
             assert result is False
 
+    def test_skips_sending_when_sendgrid_paused(self):
+        mock_client = MagicMock()
+        with (
+            patch.dict(
+                "os.environ",
+                {"SENDGRID_API_KEY": "SG.test_key_123", "SENDGRID_ENABLED": "false"},
+            ),
+            patch("httpx.Client", return_value=mock_client),
+        ):
+            result = send_digest_email("weekly_analysis", {"PNA": {}})
+            assert result is False
+            assert not mock_client.post.called
+
     def test_sends_email_successfully(self):
         mock_response = MagicMock()
         mock_response.status_code = 202
@@ -308,6 +321,20 @@ class TestSendErrorAlertEmail:
 
         with patch.dict("os.environ", {}, clear=True):
             assert send_error_alert_email("weekly_analysis", "Timed out") is False
+
+    def test_send_error_alert_email_paused(self):
+        from src.notifications.email import send_error_alert_email
+
+        mock_client = MagicMock()
+        with (
+            patch.dict(
+                "os.environ",
+                {"SENDGRID_API_KEY": "SG.test_key", "SENDGRID_ENABLED": "false"},
+            ),
+            patch("httpx.Client", return_value=mock_client),
+        ):
+            assert send_error_alert_email("weekly_analysis", "Timed out") is False
+            assert not mock_client.post.called
 
     def test_send_error_alert_email_success(self):
         from src.notifications.email import send_error_alert_email
