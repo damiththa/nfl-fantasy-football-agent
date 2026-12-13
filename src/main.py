@@ -1693,6 +1693,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
               </div>
             </div>
             <div class="action-detail">${p.action_detail || ''}</div>
+            ${(p.floor !== undefined || p.ceiling !== undefined || p.game_script_note) ? `<div class="player-stats">
+              ${p.floor !== undefined ? `<span>Floor: <strong>${p.floor}</strong></span>` : ''}
+              ${p.ceiling !== undefined ? `<span>Ceiling: <strong>${p.ceiling}</strong></span>` : ''}
+              ${p.game_script_note ? `<span>• <em>${p.game_script_note}</em></span>` : ''}
+            </div>` : ''}
           </div>`;
         }
       }

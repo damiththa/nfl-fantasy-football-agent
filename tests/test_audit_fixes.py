@@ -968,3 +968,66 @@ def test_tuesday_weekly_run_when_espn_has_not_rolled_week_marks_recap_final_and_
     # Recap must run for Week 7 with is_past_week=True (FINAL), while Waivers target upcoming Week 8!
     assert all(wk == 7 and past is True for wk, past in recap_calls)
     assert all(wk == 8 for wk in waiver_calls)
+
+
+def test_parse_roster_naive_local_game_date_does_not_lock_early():
+    """espn_api creates BoxPlayer.game_date as naive local datetime; future kickoffs must stay unlocked."""
+    mock_team = MagicMock()
+    mock_team.team_name = "Mad Dawg"
+
+    future_ts = (datetime.now(timezone.utc) + timedelta(hours=4)).timestamp()
+    p = MagicMock()
+    p.name = "Joe Burrow"
+    p.position = "QB"
+    p.proTeam = "CIN"
+    p.lineupSlot = "QB"
+    p.projected_points = 22.2
+    p.points = 0.0
+    p.injuryStatus = "ACTIVE"
+    p.percent_owned = 99.5
+    p.lineupLocked = False
+    p.game_played = 0
+    # Naive datetime in the container/local timezone, matching espn_api BoxPlayer
+    p.game_date = datetime.fromtimestamp(future_ts)
+    p.stats = {}
+
+    mock_team.roster = [p]
+    parsed = parse_roster(mock_team, PNA_2026, week=14)
+    burrow = parsed.starters[0]
+    assert burrow.has_played is False
+    assert burrow.is_locked is False
+    assert burrow.lock_status == "UNLOCKED_ACTIONABLE"
+
+
+def test_enrich_roster_clears_false_early_lock_from_future_scoreboard_kickoff():
+    """Official future scoreboard game_time must clear a stale/false lock when actual points == 0."""
+    from src.data.vegas import GameOdds
+    from src.espn.roster import RosterPlayer, enrich_roster_from_box_matchup
+
+    rp = RosterPlayer(
+        name="Derrick Henry",
+        position="RB",
+        team="BAL",
+        slot="RB",
+        projected_points=16.5,
+        actual_points=0.0,
+        has_played=False,
+        is_locked=True,
+        lock_status="LOCKED_IN_STARTING_LINEUP",
+    )
+    roster = ParsedRoster(team_name="Mad Dawg", players=[rp], starters=[rp], bench=[], ir=[])
+    future_game = GameOdds(
+        game_id="999",
+        home_team="BAL",
+        away_team="TB",
+        spread=-2.5,
+        over_under=44.0,
+        home_implied_total=23.25,
+        away_implied_total=20.75,
+        game_time=datetime.now(timezone.utc) + timedelta(hours=4),
+        status="pre",
+    )
+
+    enrich_roster_from_box_matchup(roster, current_week=14, odds=[future_game])
+    assert rp.is_locked is False
+    assert rp.lock_status == "UNLOCKED_ACTIONABLE"

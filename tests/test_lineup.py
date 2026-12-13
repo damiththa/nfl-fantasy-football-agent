@@ -462,3 +462,91 @@ def test_optimize_lineup_uses_slim_ai_response_schema():
     assert len(rec.current_bench) > 0
     assert mock_client.generate_structured.call_args.kwargs["response_schema"] is LineupAIResponse
 
+
+def test_actionable_swaps_and_cards_preserve_reasoning():
+    """Verify actionable_swaps include 'Why:', normalized names keep reasoning, and bench cards carry game_script_note."""
+    from src.analysis.lineup import enrich_lineup_recommendation_with_espn_status
+    from src.intelligence.schemas import LineupRecommendation, StartSitDecision
+
+    starter_out = RosterPlayer("Kenneth Walker III", "RB", "SEA", "RB", 15.0, 0.0, "NORMAL", 10, 95.0)
+    starter_suboptimal = RosterPlayer("Suboptimal WR", "WR", "NYJ", "WR", 7.0, 0.0, "NORMAL", 10, 40.0)
+    bench_promote = RosterPlayer("DeVonta Smith", "WR", "PHI", "Bench", 17.5, 0.0, "NORMAL", 10, 98.0)
+    bench_hold = RosterPlayer("Bench RB", "RB", "LV", "Bench", 6.2, 0.0, "NORMAL", 10, 25.0)
+    roster = ParsedRoster(
+        team_name="Mad Dawg",
+        players=[starter_out, starter_suboptimal, bench_promote, bench_hold],
+        starters=[starter_out, starter_suboptimal],
+        bench=[bench_promote, bench_hold],
+    )
+
+    rec = LineupRecommendation(
+        league_id=PNA_2026.league_id,
+        week=14,
+        game_theory_strategy="BALANCED",
+        strategy_reasoning="Maximize PPR targets.",
+        recommended_starters=[
+            StartSitDecision(
+                # Without 'III' suffix to test normalized name fallback
+                player_name="Kenneth Walker",
+                position="RB",
+                team="SEA",
+                action="START",
+                confidence=0.92,
+                floor=12.0,
+                ceiling=24.0,
+                projected_points=15.0,
+                reasoning="Workhorse red-zone share with 26.5 implied team total.",
+                game_script_note="Vegas 49.5 O/U",
+            ),
+            StartSitDecision(
+                player_name="DeVonta Smith",
+                position="WR",
+                team="PHI",
+                action="START",
+                confidence=0.96,
+                floor=13.5,
+                ceiling=26.0,
+                projected_points=17.5,
+                reasoning="Massive 37.7% target share indoors against bottom-5 secondary. Lock him in.",
+                game_script_note="Dome shootout",
+            ),
+        ],
+        bench_players=[
+            StartSitDecision(
+                player_name="Suboptimal WR",
+                position="WR",
+                team="NYJ",
+                action="BENCH",
+                confidence=0.85,
+                floor=4.0,
+                ceiling=11.0,
+                projected_points=7.0,
+                reasoning="Low 16.0 implied team total on road.",
+            ),
+            StartSitDecision(
+                player_name="Bench RB",
+                position="RB",
+                team="LV",
+                action="BENCH",
+                confidence=0.90,
+                floor=3.5,
+                ceiling=10.5,
+                projected_points=6.2,
+                reasoning="Rotational backup with 25% snap share.",
+                game_script_note="Negative game script risk",
+            ),
+        ],
+    )
+
+    enriched = enrich_lineup_recommendation_with_espn_status(rec, roster, PNA_2026, current_week=14)
+    assert len(enriched.actionable_swaps) == 1
+    assert "Why: Massive 37.7% target share indoors" in enriched.actionable_swaps[0]
+
+    walker_card = next(p for p in enriched.current_lineup if p.player_name == "Kenneth Walker III")
+    assert "Workhorse red-zone share" in walker_card.action_detail
+
+    bench_rb_card = next(p for p in enriched.current_bench if p.player_name == "Bench RB")
+    assert bench_rb_card.game_script_note == "Negative game script risk"
+    assert bench_rb_card.floor == 3.5
+    assert bench_rb_card.ceiling == 10.5
+

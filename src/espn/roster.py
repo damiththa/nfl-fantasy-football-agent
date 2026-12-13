@@ -5,6 +5,7 @@ Models and functions for parsing ESPN roster data.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any, List, Optional
 
 from src.config import SLOT_DISPLAY_NAMES, LeagueConfig
@@ -286,6 +287,11 @@ def parse_roster(team: Any, league_config: LeagueConfig, week: int | None = None
         # Check kickoff timestamp (BoxPlayer.game_date) to lock players whose game is already underway.
         # Uses timezone-aware UTC comparison to ensure daylight saving time transitions never cause locks to fail.
         game_date_attr = getattr(player, "game_date", None)
+        if isinstance(game_date_attr, datetime) and game_date_attr.tzinfo is None:
+            # espn_api creates BoxPlayer.game_date via datetime.fromtimestamp(ms / 1000.0),
+            # returning a naive datetime in the container's local timezone (America/New_York on Cloud Run).
+            # Attach local timezone and convert to UTC so 1:00 PM EST is not misread as 1:00 PM UTC (8:00 AM EST).
+            game_date_attr = game_date_attr.astimezone(timezone.utc)
         kickoff_passed = is_kickoff_passed(game_date_attr)
 
         espn_locked = any(
@@ -485,16 +491,22 @@ def enrich_roster_from_box_matchup(
                         p.pro_opponent = game.away_team if norm_team == norm_home else game.home_team
                         if current_week and p.bye_week == current_week:
                             p.bye_week = 0
-                    # Lock player if game has kicked off based on official ESPN Scoreboard UTC game_time
-                    if not p.is_locked and is_kickoff_passed(game.game_time):
-                        p.is_locked = True
-                        slot_upper = (p.slot or "").upper()
-                        if slot_upper in ("BENCH", "BE"):
-                            p.lock_status = "LOCKED_ON_BENCH"
-                        elif slot_upper == "IR":
-                            p.lock_status = "LOCKED_ON_IR"
-                        else:
-                            p.lock_status = "LOCKED_IN_STARTING_LINEUP"
+                    # Reconcile lock status against official ESPN Scoreboard UTC game_time
+                    if is_kickoff_passed(game.game_time):
+                        if not p.is_locked:
+                            p.is_locked = True
+                            slot_upper = (p.slot or "").upper()
+                            if slot_upper in ("BENCH", "BE"):
+                                p.lock_status = "LOCKED_ON_BENCH"
+                            elif slot_upper == "IR":
+                                p.lock_status = "LOCKED_ON_IR"
+                            else:
+                                p.lock_status = "LOCKED_IN_STARTING_LINEUP"
+                    elif p.is_locked and not p.has_played and (p.actual_points or 0.0) == 0.0:
+                        # Official NFL scoreboard confirms kickoff is still in the future and player has not played:
+                        # clear any stale or naive-timestamp false lock.
+                        p.is_locked = False
+                        p.lock_status = "UNLOCKED_ACTIONABLE"
                 elif len(odds) >= 10 and not p.pro_opponent:
                     p.pro_opponent = "BYE"
                     if current_week > 0:

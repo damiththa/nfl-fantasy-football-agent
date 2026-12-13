@@ -489,6 +489,18 @@ def detect_lineup_holes_and_solutions(
     return alerts
 
 
+def _extract_concise_reason(text: Optional[str], max_len: int = 180) -> str:
+    """Extract a concise first-sentence reasoning snippet for swap banners and locked-card context."""
+    if not text:
+        return ""
+    cleaned = " ".join(text.strip().split())
+    for sep in (". ", "! ", "? "):
+        idx = cleaned.find(sep)
+        if 20 <= idx <= max_len:
+            return cleaned[: idx + 1]
+    return cleaned if len(cleaned) <= max_len else cleaned[: max_len - 1].rstrip() + "…"
+
+
 def enrich_lineup_recommendation_with_espn_status(
     rec: LineupRecommendation,
     roster: ParsedRoster,
@@ -503,16 +515,21 @@ def enrich_lineup_recommendation_with_espn_status(
     generate actionable swap instructions, and populate game date, kickoff time, and home/away status.
     """
     player_current_slots = {p.name.lower(): p.slot for p in roster.players}
+    player_norm_slots = {normalize_name(p.name): p.slot for p in roster.players}
     roster_map = {p.name.lower(): p for p in roster.players}
+    roster_norm_map = {normalize_name(p.name): p for p in roster.players}
 
     # Update recommended starters
     for s in rec.recommended_starters:
-        s.current_slot = player_current_slots.get(s.player_name.lower(), "Bench")
+        s_norm = normalize_name(s.player_name)
+        s.current_slot = player_current_slots.get(s.player_name.lower()) or player_norm_slots.get(
+            s_norm, "Bench"
+        )
         if s.current_slot in ("Bench", "BE", "IR"):
             s.alignment = "SWAP_TO_START"
         else:
             s.alignment = "ALIGNED"
-        p_obj = roster_map.get(s.player_name.lower())
+        p_obj = roster_map.get(s.player_name.lower()) or roster_norm_map.get(s_norm)
         bye = getattr(p_obj, "bye_week", 0) if p_obj else 0
         opp, ha, m_disp, g_time = get_player_matchup_info(s.team, odds, bye, current_week)
         s.opponent = opp
@@ -525,12 +542,15 @@ def enrich_lineup_recommendation_with_espn_status(
 
     # Update bench players
     for b in rec.bench_players:
-        b.current_slot = player_current_slots.get(b.player_name.lower(), "Bench")
+        b_norm = normalize_name(b.player_name)
+        b.current_slot = player_current_slots.get(b.player_name.lower()) or player_norm_slots.get(
+            b_norm, "Bench"
+        )
         if b.current_slot not in ("Bench", "BE", "IR"):
             b.alignment = "MOVE_TO_BENCH"
         else:
             b.alignment = "ALIGNED"
-        p_obj = roster_map.get(b.player_name.lower())
+        p_obj = roster_map.get(b.player_name.lower()) or roster_norm_map.get(b_norm)
         bye = getattr(p_obj, "bye_week", 0) if p_obj else 0
         opp, ha, m_disp, g_time = get_player_matchup_info(b.team, odds, bye, current_week)
         b.opponent = opp
@@ -633,23 +653,29 @@ def enrich_lineup_recommendation_with_espn_status(
 
     swaps = []
     for ns, nb in zip(needs_start, needs_bench):
+        why = _extract_concise_reason(ns.reasoning)
+        why_suffix = f" — Why: {why}" if why else ""
         if (ns.current_slot or "").upper() == "IR":
             swaps.append(
-                f"🏥 Activate {ns.player_name} from IR → ⬇️ Bench {nb.player_name} ({nb.current_slot}) & ⬆️ Start {ns.player_name} ({ns.position})"
+                f"🏥 Activate {ns.player_name} from IR → ⬇️ Bench {nb.player_name} ({nb.current_slot}) & ⬆️ Start {ns.player_name} ({ns.position}){why_suffix}"
             )
         else:
             swaps.append(
-                f"⬇️ Bench {nb.player_name} ({nb.current_slot}) → ⬆️ Start {ns.player_name} ({ns.position})"
+                f"⬇️ Bench {nb.player_name} ({nb.current_slot}) → ⬆️ Start {ns.player_name} ({ns.position}){why_suffix}"
             )
 
     if len(needs_start) > len(needs_bench):
         for ns in needs_start[len(needs_bench) :]:
+            why = _extract_concise_reason(ns.reasoning)
+            why_suffix = f" — Why: {why}" if why else ""
             if (ns.current_slot or "").upper() == "IR":
                 swaps.append(
-                    f"🏥 Activate {ns.player_name} from IR → ⬆️ Insert into vacant starting {ns.position} slot"
+                    f"🏥 Activate {ns.player_name} from IR → ⬆️ Insert into vacant starting {ns.position} slot{why_suffix}"
                 )
             else:
-                swaps.append(f"⬆️ Insert {ns.player_name} ({ns.position}) into vacant starting slot")
+                swaps.append(
+                    f"⬆️ Insert {ns.player_name} ({ns.position}) into vacant starting slot{why_suffix}"
+                )
     elif len(needs_bench) > len(needs_start):
         for nb in needs_bench[len(needs_start) :]:
             if locked_bench_names:
@@ -703,12 +729,18 @@ def enrich_lineup_recommendation_with_espn_status(
     rec.actionable_swaps = swaps
 
     rec_starters_map = {s.player_name.lower(): s for s in rec.recommended_starters}
+    rec_starters_norm = {normalize_name(s.player_name): s for s in rec.recommended_starters}
     rec_bench_map = {b.player_name.lower(): b for b in rec.bench_players}
+    rec_bench_norm = {normalize_name(b.player_name): b for b in rec.bench_players}
 
     # Build current_lineup from roster.starters
     current_lineup_items: list[CurrentRosterPlayer] = []
     for p in roster.starters:
         p_lower = p.name.lower()
+        p_norm = normalize_name(p.name)
+        s_rec = rec_starters_map.get(p_lower) or rec_starters_norm.get(p_norm)
+        b_rec = rec_bench_map.get(p_lower) or rec_bench_norm.get(p_norm)
+        ai_rec = s_rec or b_rec
         opp, ha, m_disp, g_time = get_player_matchup_info(
             p.team, odds, getattr(p, "bye_week", 0), current_week
         )
@@ -718,6 +750,12 @@ def enrich_lineup_recommendation_with_espn_status(
 
         if is_locked:
             # Player is locked in active lineup
+            base_detail = f"Game played/active ({act_pts:.1f} pts vs Proj {p.projected_points:.1f} pts). Locked in starting lineup."
+            detail_text = (
+                f"{base_detail} {ai_rec.reasoning}"
+                if ai_rec and ai_rec.reasoning and not ai_rec.reasoning.startswith("🔒")
+                else base_detail
+            )
             current_lineup_items.append(
                 CurrentRosterPlayer(
                     player_name=p.name,
@@ -730,18 +768,21 @@ def enrich_lineup_recommendation_with_espn_status(
                     injury_status=p.injury_status,
                     action="KEEP_STARTING",
                     action_label=f"🏁 LOCKED ({act_pts:.1f} pts)",
-                    action_detail=f"Game played/active ({act_pts:.1f} pts vs Proj {p.projected_points:.1f} pts). Locked in starting lineup.",
+                    action_detail=detail_text,
                     floor=act_pts,
                     ceiling=act_pts,
-                    game_script_note="Game completed/in-progress",
+                    game_script_note=(
+                        ai_rec.game_script_note
+                        if ai_rec and ai_rec.game_script_note
+                        else "Game completed/in-progress"
+                    ),
                     opponent=opp,
                     home_away=ha,
                     matchup_display=m_disp,
                     game_time=g_time,
                 )
             )
-        elif p_lower in rec_starters_map:
-            s_rec = rec_starters_map[p_lower]
+        elif s_rec is not None:
             current_lineup_items.append(
                 CurrentRosterPlayer(
                     player_name=p.name,
@@ -765,7 +806,6 @@ def enrich_lineup_recommendation_with_espn_status(
                 )
             )
         else:
-            b_rec = rec_bench_map.get(p_lower)
             reason = b_rec.reasoning if b_rec else "Out-projected by optimal starters."
             is_out = (p.injury_status or "").upper() in ("OUT", "IR", "DOUBTFUL")
             label = "🚨 BENCH THIS PLAYER"
@@ -812,6 +852,10 @@ def enrich_lineup_recommendation_with_espn_status(
     current_bench_items: list[CurrentRosterPlayer] = []
     for p in roster.bench:
         p_lower = p.name.lower()
+        p_norm = normalize_name(p.name)
+        s_rec = rec_starters_map.get(p_lower) or rec_starters_norm.get(p_norm)
+        b_rec = rec_bench_map.get(p_lower) or rec_bench_norm.get(p_norm)
+        ai_rec = b_rec or s_rec
         opp, ha, m_disp, g_time = get_player_matchup_info(
             p.team, odds, getattr(p, "bye_week", 0), current_week
         )
@@ -820,6 +864,12 @@ def enrich_lineup_recommendation_with_espn_status(
         is_locked = getattr(p, "is_locked", False) or has_played
 
         if is_locked:
+            base_detail = f"Played/locked on bench ({act_pts:.1f} pts vs Proj {p.projected_points:.1f} pts). Locked on bench for Week {current_week}."
+            detail_text = (
+                f"{base_detail} {ai_rec.reasoning}"
+                if ai_rec and ai_rec.reasoning and not ai_rec.reasoning.startswith("🔒")
+                else base_detail
+            )
             current_bench_items.append(
                 CurrentRosterPlayer(
                     player_name=p.name,
@@ -832,18 +882,21 @@ def enrich_lineup_recommendation_with_espn_status(
                     injury_status=p.injury_status,
                     action="STAY_ON_BENCH",
                     action_label=f"⏸️ BENCH LOCKED ({act_pts:.1f} pts)",
-                    action_detail=f"Played/locked on bench ({act_pts:.1f} pts vs Proj {p.projected_points:.1f} pts). Locked on bench for Week {current_week}.",
+                    action_detail=detail_text,
                     floor=act_pts,
                     ceiling=act_pts,
-                    game_script_note="Game completed/in-progress",
+                    game_script_note=(
+                        ai_rec.game_script_note
+                        if ai_rec and ai_rec.game_script_note
+                        else "Game completed/in-progress"
+                    ),
                     opponent=opp,
                     home_away=ha,
                     matchup_display=m_disp,
                     game_time=g_time,
                 )
             )
-        elif p_lower in rec_starters_map:
-            s_rec = rec_starters_map[p_lower]
+        elif s_rec is not None:
             current_bench_items.append(
                 CurrentRosterPlayer(
                     player_name=p.name,
@@ -867,7 +920,6 @@ def enrich_lineup_recommendation_with_espn_status(
                 )
             )
         else:
-            b_rec = rec_bench_map.get(p_lower)
             reason = (
                 b_rec.reasoning
                 if b_rec
@@ -886,9 +938,9 @@ def enrich_lineup_recommendation_with_espn_status(
                     action="STAY_ON_BENCH",
                     action_label="⏸️ KEEP ON BENCH",
                     action_detail=reason,
-                    floor=round(p.projected_points * 0.7, 1),
-                    ceiling=round(p.projected_points * 1.3, 1),
-                    game_script_note=None,
+                    floor=b_rec.floor if b_rec else round(p.projected_points * 0.7, 1),
+                    ceiling=b_rec.ceiling if b_rec else round(p.projected_points * 1.3, 1),
+                    game_script_note=b_rec.game_script_note if b_rec else None,
                     opponent=opp,
                     home_away=ha,
                     matchup_display=m_disp,
@@ -899,13 +951,13 @@ def enrich_lineup_recommendation_with_espn_status(
     # Also surface IR-slot players in current_bench so healthy IR stashes or activation targets are never hidden
     for p in getattr(roster, "ir", []) or []:
         p_lower = p.name.lower()
+        s_rec = rec_starters_map.get(p_lower) or rec_starters_norm.get(normalize_name(p.name))
         opp, ha, m_disp, g_time = get_player_matchup_info(
             p.team, odds, getattr(p, "bye_week", 0), current_week
         )
         act_pts = getattr(p, "actual_points", 0.0)
         inj_up = (getattr(p, "injury_status", "") or "NORMAL").upper()
-        if p_lower in rec_starters_map:
-            s_rec = rec_starters_map[p_lower]
+        if s_rec is not None:
             current_bench_items.append(
                 CurrentRosterPlayer(
                     player_name=p.name,
