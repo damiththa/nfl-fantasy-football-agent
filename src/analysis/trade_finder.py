@@ -82,8 +82,8 @@ def propose_league_trades(
                 f"🔒 TRADE DEADLINE PASSED ({deadline_str}): League trade window is closed. Focus on waivers and playoff matchup streaming."
             ),
             generated_at=gen_time,
-            intelligence_backend="deterministic_fallback",
-            fallback_reason="League trade deadline has passed",
+            intelligence_backend="league_rules_guardrail",
+            fallback_reason=None,
         )
 
     trade_deadline_note: Optional[str] = None

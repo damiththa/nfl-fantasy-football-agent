@@ -570,6 +570,8 @@ def test_expired_trade_deadline_returns_hold_roster_and_blocks_tier3_trade_rec()
     assert report.coach_verdict == "HOLD_ROSTER"
     assert report.is_trade_recommended is False
     assert "trade deadline" in (report.hold_roster_reasoning or "").lower()
+    assert report.intelligence_backend == "league_rules_guardrail"
+    assert report.fallback_reason is None
 
     hole_roster = ParsedRoster(
         team_name="Mad Dawg",

@@ -1115,8 +1115,22 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         `;
       }
 
-      // Verified Pipeline Confidence Banner for Individual Reports
-      if (data.intelligence_backend && data.intelligence_backend !== 'deterministic_fallback') {
+      // Verified Pipeline Confidence / Guardrail Banner for Individual Reports
+      if (data.intelligence_backend === 'league_rules_guardrail') {
+        html += `
+          <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">🔒</span>
+              <span style="font-size: 13px; color: #7dd3fc; font-weight: 700;">
+                League Rules Guardrail Active — Verified ESPN League Settings (No AI Call Needed)
+              </span>
+            </div>
+            <span style="background: #38bdf8; color: #0b0f19; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 9999px;">
+              LEAGUE RULE
+            </span>
+          </div>
+        `;
+      } else if (data.intelligence_backend && data.intelligence_backend !== 'deterministic_fallback') {
         html += `
           <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -1142,7 +1156,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           friendlyReason = 'Gemini API experienced a temporary internal error. Try again shortly.';
         } else if (rawReason.includes('503') || rawReason.toLowerCase().includes('unavailable')) {
           friendlyReason = 'Gemini API is temporarily unavailable. Try again in a few minutes.';
-        } else if (rawReason.toLowerCase().includes('deadline') || rawReason.toLowerCase().includes('timeout')) {
+        } else if (rawReason.toLowerCase().includes('deadline_exceeded') || rawReason.toLowerCase().includes('deadline expired') || rawReason.includes('504') || rawReason.toLowerCase().includes('timeout') || rawReason.toLowerCase().includes('timed out')) {
           friendlyReason = 'Gemini API request timed out. The analysis may be too complex for current server load.';
         } else if (rawReason.toLowerCase().includes('not provided')) {
           friendlyReason = 'Gemini client was not initialized. Results use the deterministic rules engine.';

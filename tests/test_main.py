@@ -465,5 +465,14 @@ def test_post_lessons_summary_and_apple_touch_icon(client):
     assert "image/svg+xml" in resp_icon.headers["content-type"]
 
 
+def test_ui_fallback_classifier_does_not_misclassify_trade_deadline(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "league_rules_guardrail" in response.text
+    assert "deadline_exceeded" in response.text
+    assert "includes('deadline')" not in response.text
+
+
+
 
 
