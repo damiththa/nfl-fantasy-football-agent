@@ -36,9 +36,11 @@ Please read docs/OFFSEASON_2027_RUNBOOK.md and AGENTS.md first, then:
 4. Check src/intelligence/gemini_client.py and verify which Gemini model is the best
    currently available flagship/thinking model in August 2027 (keeping fallbacks current).
 5. Run ruff check src tests and pytest tests/ -q.
-6. Ask for my approval before deploying to Cloud Run (./deploy/deploy.sh), setting up
+6. Review Section 6 ("2026 Season Lessons Learned & 2027 Championship Blueprint") and
+   propose implementing the 5 agent/code upgrades before Week 1.
+7. Ask for my approval before deploying to Cloud Run (./deploy/deploy.sh), setting up
    Cloud Scheduler (./deploy/setup_scheduler.sh), and updating Archify diagrams if anything changed.
-7. Run live smoke tests against /health, /query/start-sit, and /query/waivers.
+8. Run live smoke tests against /health, /query/start-sit, and /query/waivers.
 ```
 
 ---
@@ -145,3 +147,33 @@ Both 2026 Film Room memory snapshots were exported cleanly from GCS (verified ze
   - High score in logged weeks: **186.74** (Week 12) • Season outcome: **Made Playoffs**
 
 *(Note: Film Room memory began logging in Week 4; Weeks 8, 10, and 12 in PNA / Weeks 8 and 10 in Chips Ahoy were not present in the snapshot.)*
+
+---
+
+## 6. 2026 Season Lessons Learned & 2027 Championship Blueprint
+
+Both leagues made the playoffs in 2026 — proving our waiver wire, roster construction, and streaming D/ST & K process work. Grounded directly in [`data/archive/2026/2026_735288.json`](../data/archive/2026/2026_735288.json) and [`data/archive/2026/2026_991059191.json`](../data/archive/2026/2026_991059191.json), the tape is clear on what kept us from hoisting the trophies: **playoff lineup discipline and decision guardrails**.
+
+### Playoff Diagnosis: Why Both Runs Ended Early
+- **Chips Ahoy — Week 16 Semifinal (`LOSS` 118.44 vs 130.48, `-12.04`)**:
+  - **`43.3` points left on the bench** (optimal lineup: **`161.7`**).
+  - Benching **Joe Burrow (`29.48`)** for Fernando Mendoza (`11.24`) in a 6-pt passing TD league cost **`18.24` points** — that single swap turns the `-12.04` loss into a **`+6.24` win**.
+  - **Khalil Shakir (`23.3`)** sat on the bench for a **3rd straight week** (`21.3` Wk 14, `25.0` Wk 15, `23.3` Wk 16) while DeVonta Smith scored `7.4`.
+- **PNA 2026 — Playoff Weeks 15–16**:
+  - **Week 15 (`LOSS` 141.98 vs 148.74, `-6.76`)**: Entered as a `14.9`-pt underdog (`119.2` vs `134.1` proj) and beat projection by `+22.8`, but left **Marvin Harrison Jr. (`15.8`)** on the bench over Ladd McConkey (`4.3`). Optimal lineup (`153.5`) wins by **`+4.8`**.
+  - **Week 16 (`LOSS` 85.34 vs 114.66, `-29.32`)**: **`65.3` points left on the bench** (optimal lineup: **`150.6`**). Starting **Samaje Perine (`31.6`, `15.97` pre-game proj)** over Stefon Diggs (`1.7`, `10.42` proj) alone was a **`+29.9` swing** to a win, while the uninsulated Purdy (`2.64`) + Kittle (`4.7`) stack collapsed by **`-25.0` combined** against projection.
+- **What Already Worked (Keep It!)**: Aggressive waiver-wire pickups (e.g., Braelon Allen, Samaje Perine) and matchup-based specialist streaming (Week 16 Chips Ahoy: **Matt Gay `10.0`** + **Saints D/ST `13.0`**, adding `+16.0` over prior struggles).
+
+### 5 Manager Rules for Winning the 2027 Championship
+1. **Zero-Tolerance Pre-Kickoff Audits**: Never accept a `0.0` in a starting slot. Lineup zeroes hurt in Week 5 (Chips Ahoy: DJ Moore `0.0`), Week 14 in *both* leagues (DeVonta Smith `0.0` — a direct `7.6`-pt loss in PNA), and Week 15 (Chips Ahoy: Drake London `0.0`).
+2. **Obey Format Multipliers (6-Pt Pass TD = Start Your Stud QB)**: In 6-pt passing TD leagues, never bench an elite pocket passer like Joe Burrow for a volatile projection streamer.
+3. **Trust 3-Week PPR Volume & Contingent RB Projection Surges Over Name Brand**: When a slot WR posts 3 straight 20+ PPR weeks (Shakir) or a contingent RB carries a `15.97` pre-game projection (Perine), start verified December volume over historical pedigree (Diggs, Henry).
+4. **Ruthlessly Cut Dead Bench Weight Before Week 14**: Stop carrying `0.0`-projected anchors for multiple weeks (Kyler Murray, Chris Godwin Jr. in PNA; holding underperforming D/STs for 3 weeks in Chips Ahoy). Convert dead slots into playoff D/ST streamers and handcuff RBs.
+5. **Playoff Game Theory (Underdog Ceiling vs. Stack Floor)**: Chase air-yards ceiling when entering as a double-digit underdog (PNA Wk 15), and avoid uninsulated single-team QB+TE stacks when a single bad game script ends your season (PNA Wk 16).
+
+### 5 Agent / Code Upgrades to Build Before Week 1 of 2027
+1. **"Start Your Studs" 6-Pt Pass TD Guardrail**: Warn/penalize recommending a volatile QB streamer over a Tier-1 elite passer in 6-pt passing TD leagues unless injury or severe weather is flagged.
+2. **3-Week Hot-Streak & Projection-Surge Callouts**: Surface a bold alert in `/query/start-sit` whenever a bench player has (a) outscored a starter 3 straight weeks or (b) a pre-game projection `>= +3.0` higher than a starting FLEX/WR.
+3. **Automatic `0.0` Starter & Multi-Week Dead-Weight Alerts**: Pin any starter with `0.0` projection / questionable status at the top of Sunday pregame reports, and auto-flag bench players with 2+ straight `0.0` weeks as Tuesday drop candidates.
+4. **Full-Season Film Room Backfill**: Start Film Room memory from Week 1 in 2027 and add a missing-week backfill check so no weeks are skipped (Weeks 8/10/12 were missing in 2026).
+5. **Cloud & CI Hygiene Baked In**: Keep Artifact Registry `keep-latest-2` cleanup policy active, destroy superseded Secret Manager versions on rotation (`<= 6` enabled), keep `.github/workflows/archify.yml` scoped to `branches: [main]` (so tag pushes never fail), and decide between 3 vs 5 Cloud Scheduler jobs.

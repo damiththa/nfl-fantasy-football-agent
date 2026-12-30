@@ -2,6 +2,8 @@ name: Render Architecture Diagrams (Archify)
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "docs/architecture.json"
       - "docs/api-data-flow.json"
