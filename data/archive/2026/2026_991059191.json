@@ -1,0 +1,918 @@
+{
+  "season": 2026,
+  "league_id": 991059191,
+  "last_updated": "2026-12-29T07:01:11.313912-05:00",
+  "weeks": {
+    "4": {
+      "week": 4,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 127.62,
+      "user_projected": 125.8,
+      "opponent_team_name": "CATastrophic Reboot",
+      "opponent_score": 70.72,
+      "opponent_projected": 126.6,
+      "score_margin": 56.9,
+      "optimal_lineup_points": 131.9,
+      "points_left_on_bench": 4.3,
+      "coach_game_summary": "Absolute clinic. We walked into Week 4 and delivered a 56.9-point bludgeoning to CATastrophic Reboot. While prior film room mandates left us with a clean slate to operate, our tactical execution was undeniable—we fielded a near-optimal lineup, leaving a microscopic 4.3 points on the bench. When an opponent completely face-plants (missing their projection by over 55 points), average managers get complacent. We don't do complacent. We leaned into high-floor volume metrics with Purdy, Kittle, and Nacua, strangling any hopes of an upset variance. Our process is pristine right now, but the tape shows slight leaks in our FLEX evaluations that we will aggressively patch before Week 5.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Pat Freiermuth",
+          "bench_points": 10.7,
+          "started_player": "Jacory Croskey-Merritt",
+          "starter_points": 7.0,
+          "points_differential": 3.7,
+          "lesson": "In a full-PPR, dual-FLEX system, default to guaranteed pass-catching volume over unproven backfield timeshares. Freiermuth's role guarantees intermediate targets, whereas Croskey-Merritt is highly game-script dependent. We chased ceiling but ignored floor."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Stefon Diggs",
+          "position": "WR",
+          "actual_points": 8.5,
+          "projected_points": 12.8,
+          "point_differential": -4.3,
+          "verdict_comment": "A disappointing outing rooted in target share dilution. Diggs failed to command the primary read consistently in his route tree, leaving him victim to an unpredictable target dispersal. We must monitor this alpha-role threat moving forward."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 15.9,
+          "projected_points": 20.31,
+          "point_differential": -4.4,
+          "verdict_comment": "King Henry still posted a completely usable 15.9 points, but falling short of a 20+ projection hurts. He remains a game-script-dependent battering ram—if the team isn't dominating time of possession or feeding him in the red zone, he lacks the PPR passing game padding to cover the gap."
+        },
+        {
+          "player_name": "Braelon Allen",
+          "position": "RB",
+          "actual_points": 8.7,
+          "projected_points": 12.74,
+          "point_differential": -4.0,
+          "verdict_comment": "A classic trap of a secondary back in a shared backfield. Allen requires sustained positive game scripts and high-value touches to return double-digit fantasy points. When those aren't available, his floor bottoms out."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Puka Nacua",
+          "position": "WR",
+          "actual_points": 27.7,
+          "projected_points": 18.07,
+          "point_differential": 9.6,
+          "verdict_comment": "An absolute target vacuum. Nacua destroyed his projection by earning looks across all quadrants of the field. This is exactly why you start elite route-runners in full-PPR formats—the baseline volume makes them matchup-proof."
+        },
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 17.0,
+          "projected_points": 13.73,
+          "point_differential": 3.3,
+          "verdict_comment": "Kittle continues to prove why he is an elite positional advantage. He exploited the middle of the field, secured crucial YAC (Yards After Catch), and established a dominant baseline at a notoriously volatile position."
+        },
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 13.2,
+          "projected_points": 9.78,
+          "point_differential": 3.4,
+          "verdict_comment": "Deployed in the FLEX and executed perfectly. Shakir proved his slot-role efficiency, maximizing targets and securing the chains. High-percentage underneath volume in full-PPR is exactly what we need to stabilize a dual-FLEX roster."
+        }
+      ],
+      "lessons_learned": [
+        "PPR FLEX STABILITY: In a 12-team, 2-FLEX format, starting a secondary Tight End (Freiermuth) or high-floor slot WR is mathematically safer than gambling on rotational running backs (Croskey-Merritt).",
+        "TARGET CONSOLIDATION IS KING: Puka Nacua is commanding elite market share. We must continue locking him into the WR1 slot without hesitation, entirely discarding defensive matchup concerns.",
+        "EXPECTED VARIANCE: Opponents who project for 126+ points but heavily rely on high-aDOT, low-volume receivers are susceptible to massive implosions (evidenced by CATastrophic Reboot's 70.7 output). Stay disciplined with volume."
+      ],
+      "next_week_priorities": [
+        "Re-evaluate the secondary FLEX slot: Immediately elevate WRs/TEs with high Route Participation metrics over secondary rushers.",
+        "Scour the waiver wire for backup RB contingencies. With Tyjae Spears underperforming and Rasheen Ali putting up 0.0, we need to churn the bottom of the bench for high-upside handcuffs.",
+        "Monitor Stefon Diggs' target-per-route-run (TPRR) metrics before Week 5 kickoff. If his first-read share is dipping permanently, we may need to explore selling him on name value to bolster RB depth."
+      ],
+      "saved_at": "2026-10-06T07:01:15.419345-04:00"
+    },
+    "5": {
+      "week": 5,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 160.56,
+      "user_projected": 117.9,
+      "opponent_team_name": "'Quon Solo",
+      "opponent_score": 115.74,
+      "opponent_projected": 105.0,
+      "score_margin": 44.8,
+      "optimal_lineup_points": 165.1,
+      "points_left_on_bench": 4.5,
+      "coach_game_summary": "This is what championship execution looks like. We walked out of the Week 4 film room with two uncompromising mandates: stop playing rotational running backs in the FLEX over high-route-participation pass catchers, and absolutely do not second-guess Puka Nacua's target dominance. We followed our own orders, and the result was a 160.6-point atomic bomb that obliterated 'Quon Solo by 45 points. Deploying Pat Freiermuth in the FLEX yielded a massive 21.5 points, directly validating our full-PPR structural theory. Nacua rewarded our conviction with 37.7 points. We left a microscopic 4.5 points on the bench out of a possible 165.1. This was a clinical, merciless deployment of game theory. The roster is calibrated, the process is airtight, and the rest of the league is officially on notice.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Kyler Murray",
+          "bench_points": 18.26,
+          "started_player": "Brock Purdy",
+          "starter_points": 16.16,
+          "points_differential": 2.1,
+          "lesson": "In a 4pt Passing TD format, Kyler Murray's rushing mobility mathematically elevates his floor above traditional pocket passers like Purdy. While the 2.1-point differential was negligible in a blowout, we must prioritize QB rushing equity in tighter matchups."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 7.4,
+          "projected_points": 13.66,
+          "point_differential": -6.3,
+          "verdict_comment": "A victim of severe target variance. In an offense loaded with elite weapons, Kittle's target floor can temporarily evaporate when the game script dictates a run-heavy or Deebo-centric approach. We absorb the variance because his ceiling remains elite."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Puka Nacua",
+          "position": "WR",
+          "actual_points": 37.7,
+          "projected_points": 21.68,
+          "point_differential": 16.0,
+          "verdict_comment": "An absolute clinic in target consolidation. Nacua is entirely matchup-proof. He commands first-read looks at an elite clip and turns passing volume into an insurmountable baseline. Locking him into the WR1 slot was our Week 4 mandate, and he delivered a week-winning nuclear performance."
+        },
+        {
+          "player_name": "Pat Freiermuth",
+          "position": "TE",
+          "actual_points": 21.5,
+          "projected_points": 8.31,
+          "point_differential": 13.2,
+          "verdict_comment": "This is why we coach. We recognized the structural advantage of elevating a high-floor pass-catching TE into the FLEX in a 12-team Full PPR league. He consumed high-percentage targets and converted them into 21.5 points, fully justifying our tactical shift."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 21.0,
+          "projected_points": 16.77,
+          "point_differential": 4.2,
+          "verdict_comment": "The King remains inevitable. Positive game scripts and lethal red-zone utilization guarantee his touch volume. When we need a concrete floor to protect a lead, Henry is the ultimate mathematical security blanket."
+        }
+      ],
+      "lessons_learned": [
+        "ACCOUNTABILITY WINS CHAMPIONSHIPS: Following our Week 4 directive to deploy stable, high-route-participation TEs in the FLEX over unpredictable depth RBs directly netted us +13.2 unexpected points from Freiermuth.",
+        "ELITE VOLUME IS MATCHUP-PROOF: Puka Nacua's target share dictates that we entirely ignore defensive matchup metrics. Volume is king in Full PPR, and alpha target hogs are never to be questioned.",
+        "QB RUSHING FLOOR: In 4pt Passing TD leagues, mobile quarterbacks (Murray) provide inherent structural safety over strictly efficient pocket passers (Purdy). The rushing yardage mitigates passing touchdown variance."
+      ],
+      "next_week_priorities": [
+        "CHURN THE BOTTOM: Rasheen Ali put up a zero and Tyjae Spears continues to underwhelm. Immediately aggressively target the waiver wire for premium backup RB handcuffs with tangible paths to volume.",
+        "LEVERAGE WR DEPTH FOR UPGRADES: With Diggs, Smith, and McConkey stashed on the bench scoring 0s (byes/injuries), assess their trade market value. Consolidate depth to acquire a locked-in RB2 or an elite positional advantage.",
+        "EVALUATE QB START/SIT: Run a rigorous matchup analysis comparing Kyler Murray's opponent against Brock Purdy's to ensure we lock in the highest projected ceiling for Week 6."
+      ],
+      "saved_at": "2026-10-13T07:01:14.423594-04:00"
+    },
+    "6": {
+      "week": 6,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 99.96,
+      "user_projected": 132.7,
+      "opponent_team_name": "Bijan Mustardson",
+      "opponent_score": 101.8,
+      "opponent_projected": 107.1,
+      "score_margin": -1.8,
+      "optimal_lineup_points": 124.0,
+      "points_left_on_bench": 24.0,
+      "coach_game_summary": "We lost by 1.8 points in a matchup we fundamentally deserved to win, but our own hubris in lineup construction sunk the ship. Last week, we preached accountability and praised the process of starting a stable tight end in the FLEX. We took the wrong lesson from that success. Leaving Stefon Diggs and Khalil Shakir on the bench in favor of Pat Freiermuth and Ladd McConkey was a severe miscalculation of Full PPR ceiling mathematics. You do not flex a secondary tight end when you have proven, high-target-share wide receivers collecting dust. Derrick Henry completely cratering with 5.0 points was an unpredictable anomaly based on game script, but we had 24 points sitting on our bench that would have easily absorbed that blow. We failed to execute our prior mandate to leverage our WR depth into lineup upgrades, and it cost us a critical victory. No excuses. We evaluate the data, cut the dead weight, and reload.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Stefon Diggs",
+          "bench_points": 16.4,
+          "started_player": "Pat Freiermuth",
+          "starter_points": 3.1,
+          "points_differential": 13.3,
+          "lesson": "Never start a TE2 in the FLEX over a proven volume WR in Full PPR. The route participation and expected target share for Diggs dictates he must be in the lineup over touchdown-dependent tight ends."
+        },
+        {
+          "bench_player": "Khalil Shakir",
+          "bench_points": 13.4,
+          "started_player": "Ladd McConkey",
+          "starter_points": 2.7,
+          "points_differential": 10.7,
+          "lesson": "Target per route run (TPRR) efficiency matters. Shakir is solidifying his role, while McConkey's usage remains too volatile to trust in a tight matchup."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 5.0,
+          "projected_points": 18.3,
+          "point_differential": -13.3,
+          "verdict_comment": "An absolute nightmare script. Negative game flow eliminated his typical second-half hammer role, entirely erasing his rushing volume and touchdown equity."
+        },
+        {
+          "player_name": "Pat Freiermuth",
+          "position": "TE",
+          "actual_points": 3.1,
+          "projected_points": 11.11,
+          "point_differential": -8.01,
+          "verdict_comment": "A devastating output for a FLEX spot. The lack of passing volume in Arthur Smith's offense makes Freiermuth a toxic asset outside of the primary TE slot."
+        },
+        {
+          "player_name": "Ladd McConkey",
+          "position": "WR",
+          "actual_points": 2.7,
+          "projected_points": 10.42,
+          "point_differential": -7.72,
+          "verdict_comment": "Strangled by a low passing-volume offensive scheme. We cannot rely on rookie receivers in run-heavy offenses unless they guarantee 25+ percent target shares."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 20.5,
+          "projected_points": 13.5,
+          "point_differential": 7.0,
+          "verdict_comment": "Smith operated flawlessly as a primary read, capitalizing on his elite route-running to dismantle the secondary. This is the exact ceiling variance we draft him for."
+        },
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 17.9,
+          "projected_points": 14.91,
+          "point_differential": 2.99,
+          "verdict_comment": "Kittle continues to command high-value red-zone targets and manufactured yards after the catch. He provides an incredible positional advantage in a barren tight end landscape."
+        }
+      ],
+      "lessons_learned": [
+        "FLEX SPOT OPTIMIZATION: Do not force secondary tight ends into the FLEX spot simply because they had one good week. Full PPR demands high-volume wide receivers in those slots.",
+        "ELITE WR DEPTH IS A WEAPON: Leaving Stefon Diggs on the bench is a catastrophic allocation of resources. If he is not in our starting lineup, he must be traded for an every-week RB2.",
+        "GAME SCRIPT VULNERABILITY: Two-down grinders like Derrick Henry carry massive floors when leading but terrifying sub-10 point basements in negative scripts. We must project Vegas spreads accurately to contextualize RB risk."
+      ],
+      "next_week_priorities": [
+        "TRADE CONSOLIDATION: Immediately package Stefon Diggs or Khalil Shakir with a depth piece to upgrade our RB2 slot alongside Braelon Allen.",
+        "WAIVER WIRE PURGE: Tyjae Spears continues to be dead weight. Drop him instantly for the highest-upside RB handcuff available on the wire.",
+        "FLEX ACCOUNTABILITY: Commit strictly to wide receivers in the FLEX spots. Pat Freiermuth is strictly Kittle's backup moving forward, never a standalone FLEX play."
+      ],
+      "saved_at": "2026-10-25T08:59:03.009889-04:00"
+    },
+    "7": {
+      "week": 7,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 95.62,
+      "user_projected": 129.6,
+      "opponent_team_name": "NFL Youngboy",
+      "opponent_score": 119.12,
+      "opponent_projected": 122.7,
+      "score_margin": -23.5,
+      "optimal_lineup_points": 103.6,
+      "points_left_on_bench": 8.0,
+      "coach_game_summary": "This was a masterclass in self-sabotage and a blatant refusal to execute the game plan. We left 8 points on the bench, which wouldn't have flipped this 23.5-point defeat, but the structural process failures are glaring. Last week, I explicitly mandated that Pat Freiermuth is never to be deployed as a standalone FLEX. Yet, there he is in the FLEX spot, giving us 4.0 points while Jerry Jeudy sat on the bench. We also identified that Derrick Henry carries a massive basement in negative scripts, and he plummeted to 5.9 points exactly as warned. Furthermore, the mandate to drop Tyjae Spears and consolidate Stefon Diggs via trade was completely ignored. We paid the ultimate price for administrative laziness. When you roster elite wide receiver depth but refuse to deploy or trade it, you bleed value. We are a champion-caliber operation playing like rookies. The tape is ugly, the accountability is non-existent, and our refusal to adapt just cost us a critical victory.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Jerry Jeudy",
+          "bench_points": 6.1,
+          "started_player": "Pat Freiermuth",
+          "starter_points": 4.0,
+          "points_differential": 2.1,
+          "lesson": "Never flex a secondary tight end in a Full PPR format. Even a pedestrian WR outing offers a higher baseline than a TD-dependent backup tight end. Follow the process."
+        },
+        {
+          "bench_player": "Kyler Murray",
+          "bench_points": 13.9,
+          "started_player": "Brock Purdy",
+          "starter_points": 12.02,
+          "points_differential": 1.88,
+          "lesson": "In 4pt Passing TD leagues, the quarterback with the rushing floor (Murray) is vastly superior when passing efficiency wanes. Rushing yards insulate the basement."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 5.9,
+          "projected_points": 18.03,
+          "point_differential": -12.13,
+          "verdict_comment": "A catastrophic game-script casualty. Two-down grinders who don't catch passes vanish entirely when the team falls behind by double digits. We must read the Vegas spreads to anticipate these scripts."
+        },
+        {
+          "player_name": "Christian Kirk",
+          "position": "WR",
+          "actual_points": 0.0,
+          "projected_points": 8.02,
+          "point_differential": -8.02,
+          "verdict_comment": "An absolute donut. When a receiver sees zero tangible volume or leaves due to injury, they torpedo the entire lineup's ceiling. The target share must be evaluated instantly."
+        },
+        {
+          "player_name": "Brock Purdy",
+          "position": "QB",
+          "actual_points": 12.02,
+          "projected_points": 20.43,
+          "point_differential": -8.41,
+          "verdict_comment": "Without rushing upside, Purdy relies entirely on passing efficiency and touchdowns. When the offense stalls, he has no secondary avenue to produce fantasy points."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Braelon Allen",
+          "position": "RB",
+          "actual_points": 19.4,
+          "projected_points": 14.64,
+          "point_differential": 4.76,
+          "verdict_comment": "One of the few bright spots on the roster. Allen maximized his touches and continues to prove he is a highly efficient asset who demands a permanent place in our starting lineup."
+        },
+        {
+          "player_name": "Vikings D/ST",
+          "position": "D/ST",
+          "actual_points": 11.0,
+          "projected_points": 8.13,
+          "point_differential": 2.87,
+          "verdict_comment": "Brian Flores' defensive scheme is a turnover-generating machine. They consistently smash projections and offer a sturdy floor that mitigates offensive volatility."
+        }
+      ],
+      "lessons_learned": [
+        "ACCOUNTABILITY IS NON-NEGOTIABLE: Ignoring weekly directives regarding roster composition (e.g., dropping Spears, trading Diggs) directly throttles the team's potential. Paralysis by analysis is a losing strategy.",
+        "FLEX WIDE RECEIVERS, NOT TIGHT ENDS: Full PPR unequivocally dictates that wide receivers provide mathematically superior floors and ceilings in the FLEX. Freiermuth's 4.0 points was a self-inflicted wound.",
+        "RUSHING QUARTERBACKS INSULATE DOWNSIDE: Purdy’s total collapse relative to Kyler Murray highlights why rushing floors are critical in 4pt Passing TD formats to protect against passing efficiency variance."
+      ],
+      "next_week_priorities": [
+        "DROP TYJAE SPEARS: Execute this immediately. The refusal to drop dead weight limits our ability to strike on high-leverage waiver wire handcuffs.",
+        "CONSOLIDATE WR DEPTH: Stefon Diggs and DeVonta Smith cannot simply rot on the bench. Package one with a secondary piece to acquire a bona fide RB1/RB2 to insulate us from Henry's negative-script disappearing acts.",
+        "MANDATE THE FLEX RULE: Ban all secondary tight ends from the FLEX slot. Moving forward, the FLEX will be populated strictly by wide receivers or pass-catching running backs."
+      ],
+      "saved_at": "2026-11-01T06:50:28.259936-05:00"
+    },
+    "9": {
+      "week": 9,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 106.96,
+      "user_projected": 124.3,
+      "opponent_team_name": "The PMO Sucks",
+      "opponent_score": 104.46,
+      "opponent_projected": 124.4,
+      "score_margin": 2.5,
+      "optimal_lineup_points": 122.9,
+      "points_left_on_bench": 15.9,
+      "coach_game_summary": "A 2.5-point victory in the NFL trenches is just as sweet as a 40-point blowout, and we just ripped the soul right out of 'The PMO Sucks' 107.0 to 104.5. Make no mistake: we survived a brutal landmine in our flex spot where Ladd McConkey dropped an absolute goose egg (0.0 pts), and our starting running backs—Derrick Henry and Braelon Allen—combined for a meager 10.98 points. What saved us? Elite top-end ceiling and quarterback efficiency. Puka Nacua put the entire franchise on his back with a volcanic 35.0-point eruption, and Brock Purdy carved up the defense for 25.28 points. Now let's talk accountability from our Week 6 Film Room mandates: we executed brilliantly on our directive to aggressively stash emerging waiver-wire wideouts, evidenced by Efton Chism III exploding for 15.9 points on our bench. However, we failed our own mandate on auditing pre-kickoff flex floors and matchup pairings—leaving Chism's 15.9 points on the pine while starting a zero in McConkey nearly cost us the week. We take the W, we bank the standings advantage, and we tighten the screws on our flex deployment heading into Week 10.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Efton Chism III",
+          "bench_points": 15.9,
+          "started_player": "Ladd McConkey",
+          "starter_points": 0.0,
+          "points_differential": 15.9,
+          "lesson": "Never leave a goose egg in the flex when an ascending PPR route-runner is heating up on the bench. While McConkey carried the higher pre-game projection (10.84 vs 8.17), Chism's surging snap count and slot utilization offered a much safer full-PPR catch floor. Moving forward, verify pre-game health and target consolidation before locking in flex slots."
+        },
+        {
+          "bench_player": "Chris Godwin Jr.",
+          "bench_points": 4.8,
+          "started_player": "Ladd McConkey",
+          "starter_points": 0.0,
+          "points_differential": 4.8,
+          "lesson": "Even a modest 4.8-point floor outing from Godwin would have nearly tripled our winning margin over McConkey's 0.0. In close-projected matchups (+/- 10 pts), protecting the floor against a complete zero is paramount."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Ladd McConkey",
+          "position": "WR",
+          "actual_points": 0.0,
+          "projected_points": 10.84,
+          "point_differential": -10.84,
+          "verdict_comment": "A catastrophic 0.0-point crater in the starting flex spot. Dropping a donut when projected for nearly 11 points puts immense structural strain on the rest of the roster. Whether due to bracket coverage or complete offensive disappearance, McConkey loses automatic starter privileges until his target floor stabilizes."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 5.58,
+          "projected_points": 13.95,
+          "point_differential": -8.37,
+          "verdict_comment": "The Big Dog was muzzled all afternoon. Because Henry offers minimal pass-catching involvement in a Full-PPR format, any game script that stalls out before reaching the goal line turns him into a low-floor liability. Without a short-yardage touchdown to salvage his yardage, he finished 8.37 points below expectation."
+        },
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 9.8,
+          "projected_points": 16.23,
+          "point_differential": -6.43,
+          "verdict_comment": "While 9.8 PPR points won't sink you at the volatile tight end position, falling 6.43 points shy of a monster 16.23-point projection hurts when Purdy is dealing. Kittle didn't find the end zone as the offense distributed red-zone looks elsewhere."
+        },
+        {
+          "player_name": "Stefon Diggs",
+          "position": "WR",
+          "actual_points": 8.1,
+          "projected_points": 12.58,
+          "point_differential": -4.48,
+          "verdict_comment": "Subpar return on investment in the WR2 slot. Diggs couldn't generate chunk yardage or red-zone separation, settling for low-aDOT underneath grabs that left him 4.48 points under projection."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Puka Nacua",
+          "position": "WR",
+          "actual_points": 35.0,
+          "projected_points": 24.24,
+          "point_differential": 10.76,
+          "verdict_comment": "An absolute alpha clinic. Nacua shattered an already massive 24.24-point projection by +10.76 points, functioning as an unstoppable target vacuum across every level of the field. In a full-PPR format, his elite target-per-route-run volume and red-zone dominance single-handedly erased our running back deficits and carried Mad Dawg across the finish line."
+        },
+        {
+          "player_name": "Brock Purdy",
+          "position": "QB",
+          "actual_points": 25.28,
+          "projected_points": 22.19,
+          "point_differential": 3.09,
+          "verdict_comment": "Clinical execution from the pocket. In a 4-point passing TD league, clearing 25 points requires relentless yardage efficiency and multi-touchdown precision. Purdy outperformed his projection by over 3 points, providing the steady high-floor anchor our lineup desperately needed in a 2.5-point nail-biter."
+        },
+        {
+          "player_name": "Browns D/ST",
+          "position": "D/ST",
+          "actual_points": 8.0,
+          "projected_points": 6.13,
+          "point_differential": 1.87,
+          "verdict_comment": "When you win a matchup by 2.5 points, getting +1.87 points above expectation from your defense is the literal difference between a championship march and a locker room funeral. Cleveland's pass rush generated timely pressure and held the line when every fractional point mattered."
+        }
+      ],
+      "lessons_learned": [
+        "Full-PPR RB Vulnerability: Starting two non-pass-catching or low-target backs (Derrick Henry at 5.58 pts and Braelon Allen at 5.40 pts) creates a massive crater whenever touchdowns don't materialize. In a 12-team Full-PPR format, RB2 must command third-down targets or high-percentage goal-line snaps.",
+        "Waiver Stashes Must Graduate to the Lineup: We nailed our Week 6 priority by rostering Efton Chism III, who erupted for 15.9 points (+7.73 over projection), but leaving him on the bench while Ladd McConkey scored 0.0 shows we held onto preseason name value over real-time usage trends.",
+        "Bench Zero Audit: Five of our seven bench spots (DeVonta Smith, Tyjae Spears, Pat Freiermuth, Kyler Murray, Kendre Miller) registered 0.0 actual and 0.0 projected points due to byes or inactives. Once players clear their bye weeks or return to active status, we must immediately leverage that depth to upgrade our RB2 and Flex floors."
+      ],
+      "next_week_priorities": [
+        "Promote Efton Chism III into Immediate Flex Consideration: After dropping 15.9 points and crushing his projection by 7.73 points, verify his Week 10 snap share and slot matchup to replace Ladd McConkey in the starting lineup.",
+        "Reintegrate Returning Bye/Inactive Studs: Audit the Week 10 status of DeVonta Smith, Kyler Murray, Tyjae Spears, and Pat Freiermuth immediately on Tuesday morning to restore high-floor starting depth across WR and Flex.",
+        "Aggressively Target a Pass-Catching RB2 via Trade or Waivers: Braelon Allen (5.4 pts) does not offer a championship starting floor as a standalone RB2. Package bench receiver depth (such as Chris Godwin Jr. or Stefon Diggs) to an RB-heavy manager starving for PPR wideouts."
+      ],
+      "saved_at": "2026-11-10T07:01:05.710077-05:00"
+    },
+    "11": {
+      "week": 11,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 109.1,
+      "user_projected": 101.3,
+      "opponent_team_name": "Phil-A-Telics",
+      "opponent_score": 102.8,
+      "opponent_projected": 123.8,
+      "score_margin": 6.3,
+      "optimal_lineup_points": 131.2,
+      "points_left_on_bench": 22.1,
+      "coach_game_summary": "A win is a win, especially when you walk into the building as a 22.5-point pre-game underdog against Phil-A-Telics and punch them right in the mouth for a 109.1 to 102.8 victory. Our San Francisco correlation stack of Brock Purdy (22.2 pts) and George Kittle (18.4 pts) paired with Derrick Henry's workhorse 19.1-point clinic carried the water and beat our team projection by +7.8 points. However, don't think for a second we are popping champagne over sloppy execution. In Week 10, our #1 priority was reviewing Week 11 defensive matchup pairings for bench receivers trending toward flex relevance and tightening up our 11.5 points left on the bench. Instead, we regressed in bench efficiency, leaving a bloated 22.1 points on the pine. Starting Malik Washington (7.1 pts, projected 7.65) over Ladd McConkey (20.7 pts, projected 10.76) and rolling out the Vikings D/ST (0.0 pts, projected 4.47) over the Jets D/ST (8.0 pts, projected 6.22) nearly cost us the week. We survived because our top-end studs over-delivered and Phil-A-Telics cratered 21 points below their projection, but championship teams don't leave two touchdowns of obvious projection superiority sitting on the bench.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Ladd McConkey",
+          "bench_points": 20.7,
+          "started_player": "Malik Washington",
+          "starter_points": 7.1,
+          "points_differential": 13.6,
+          "lesson": "Stop getting cute with low-floor depth pieces when you have an alpha route-runner with a +3.11 higher pre-game projection sitting on your bench. McConkey is a locked-in every-week starter moving forward."
+        },
+        {
+          "bench_player": "Jets D/ST",
+          "bench_points": 8.0,
+          "started_player": "Vikings D/ST",
+          "starter_points": 0.0,
+          "points_differential": 8.0,
+          "lesson": "Follow the baseline projections and sack/turnover floor on defense—Jets D/ST carried a 6.22 projection versus Minnesota's 4.47, and ignoring that indicator cost us 8.0 clean points."
+        },
+        {
+          "bench_player": "Pat Freiermuth",
+          "bench_points": 9.0,
+          "started_player": "Stefon Diggs",
+          "starter_points": 8.5,
+          "points_differential": 0.5,
+          "lesson": "While starting Diggs (12.91 proj) in a WR slot is standard process, if we had slid McConkey into Diggs's WR slot and flexed Freiermuth over Washington, we would have maximized our 131.2-point optimal ceiling."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Vikings D/ST",
+          "position": "D/ST",
+          "actual_points": 0.0,
+          "projected_points": 4.47,
+          "point_differential": -4.5,
+          "verdict_comment": "Laid an absolute goose egg (0.0 pts on a paltry 4.47 projection). Starting a defense projected under 4.5 points when an 8.0-point performer is sitting on the bench is unforced error territory."
+        },
+        {
+          "player_name": "Stefon Diggs",
+          "position": "WR",
+          "actual_points": 8.5,
+          "projected_points": 12.91,
+          "point_differential": -4.4,
+          "verdict_comment": "Capped at 8.5 points (-4.4 vs projection) due to lack of high-value red-zone conversion and contested perimeter coverage."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 9.1,
+          "projected_points": 13.38,
+          "point_differential": -4.3,
+          "verdict_comment": "Finished -4.3 points below his 13.38 projection as Philadelphia's offensive script condensed touches away from secondary perimeter reads."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Brock Purdy",
+          "position": "QB",
+          "actual_points": 22.2,
+          "projected_points": 17.58,
+          "point_differential": 4.6,
+          "verdict_comment": "Delivered clinic-level efficiency as our offensive catalyst, beating his 17.58 projection by +4.6 points and driving our decisive San Francisco correlation stack."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 19.1,
+          "projected_points": 14.54,
+          "point_differential": 4.6,
+          "verdict_comment": "The King did what The King does—punished the defensive front for 19.1 points, smashing his 14.54 projection by +4.6 points to anchor our ground game."
+        },
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 18.4,
+          "projected_points": 13.06,
+          "point_differential": 5.3,
+          "verdict_comment": "Dominated the middle of the field and the red zone for 18.4 PPR points (+5.3 over projection), giving us an insurmountable positional advantage at tight end."
+        },
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 15.3,
+          "projected_points": 10.05,
+          "point_differential": 5.2,
+          "verdict_comment": "Full PPR chain-mover par excellence. Shakir turned his high-percentage slot volume into 15.3 points (+5.2 over projection), stabilizing our first FLEX spot."
+        }
+      ],
+      "lessons_learned": [
+        "Respect baseline volume projections in FLEX decisions: Ladd McConkey (10.76 proj, 20.7 actual) had a clearly superior profile to Malik Washington (7.65 proj, 7.1 actual) and must never leave the starting lineup again.",
+        "Quarterback-Tight End correlation stacks win close matchups: The Purdy-Kittle stack combined for 40.6 points (+9.9 over combined projections), providing the exact ceiling surge required to overcome a 22.5-point pre-game projection deficit.",
+        "Stop hoarding two defenses if you play the lower-projected unit: Carrying both Vikings D/ST and Jets D/ST only hurts when you leave the higher-projected unit (Jets 6.22 proj vs Vikings 4.47 proj) on the bench."
+      ],
+      "next_week_priorities": [
+        "Lock Ladd McConkey permanently into the starting WR/FLEX rotation over Malik Washington for Week 12.",
+        "Audit our 0.0-projection bench slots (Efton Chism III, Tyjae Spears, Kyler Murray) and cut dead weight on Tuesday night waivers to secure an active RB2/FLEX upgrade alongside Derrick Henry and Braelon Allen.",
+        "Streamline the D/ST position by picking the single best Week 12 Vegas implied total matchup and freeing up a roster spot for high-upside RB/WR contingency depth."
+      ],
+      "saved_at": "2026-11-24T07:01:31.571188-05:00"
+    },
+    "13": {
+      "week": 13,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 125.72,
+      "user_projected": 113.0,
+      "opponent_team_name": "Chasin’ Greatness",
+      "opponent_score": 117.56,
+      "opponent_projected": 127.8,
+      "score_margin": 8.2,
+      "optimal_lineup_points": 132.5,
+      "points_left_on_bench": 6.8,
+      "coach_game_summary": "Step up to the podium and take a bow, Mad Dawg—that is how a battle-tested championship front office manufactures an upset when the chips are down. Walking into Week 13 as a 14.8-point underdog against 'Chasin’ Greatness' with Derrick Henry and Kyler Murray on the shelf (0.0 pts), lesser managers would have folded. Instead, we leaned directly into our Week 6 and Week 10 Film Room mandates: we attacked shootout game scripts, trusted our San Francisco correlation stack (Brock Purdy and George Kittle combining for 44.12 points), and squeezed every drop of PPR juice out of slot target hogs Khalil Shakir and Ladd McConkey. Furthermore, our bench efficiency improved markedly—cutting our unplayed points down from 11.5 in Week 10 to just 6.8 this week. The only blemish on the tape was rolling out Stefon Diggs in the flex over Pat Freiermuth and surviving a 5.2-point dud from Austin Ekeler, whose shallow RB depth remains a direct vulnerability from our prior action items that we must mask as Derrick Henry returns to active duty. We out-executed projections by +12.7 points, broke our opponent's spirit, and secured a statement 125.7 to 117.6 victory.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Pat Freiermuth",
+          "bench_points": 12.8,
+          "started_player": "Stefon Diggs",
+          "starter_points": 6.0,
+          "points_differential": 6.8,
+          "lesson": "In a 2-FLEX full-PPR format, do not let name-brand nostalgia blind you to red-zone target share. Diggs was projected for 12.81 points but lacked high-value usage (6.0 pts), whereas Freiermuth (12.8 pts on a 5.74 projection) capitalized on middle-of-the-field seam targets and red-zone looks. When deciding final flex spots, weigh current red-zone role alongside baseline projection."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Stefon Diggs",
+          "position": "WR",
+          "actual_points": 6.0,
+          "projected_points": 12.81,
+          "point_differential": -6.8,
+          "verdict_comment": "Starting Diggs in the second flex spot resulted in a -6.8 point crater against projection. Without high-aDOT downfield volume or end-zone trips materializing, low-yardage perimeter possession targets simply do not pay the bills. He was outscored by Pat Freiermuth sitting on our pine."
+        },
+        {
+          "player_name": "Austin Ekeler",
+          "position": "RB",
+          "actual_points": 5.2,
+          "projected_points": 9.24,
+          "point_differential": -4.0,
+          "verdict_comment": "Pressed into RB2 duty with Derrick Henry and Braelon Allen logging 0.0 on the bench, Ekeler delivered a pedestrian 5.2 points (-4.0 diff). As a satellite pass-catching back who cedes early-down and goal-line work, his floor evaporates whenever checkdown volume stalls out."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 20.0,
+          "projected_points": 10.47,
+          "point_differential": 9.5,
+          "verdict_comment": "Absolute PPR clinic. Shakir nearly doubled his 10.47 projection by operating as Buffalo's primary underneath chain-mover and high-percentage target funnel. In a 12-team full PPR format, vacuuming up high-efficiency slot targets and turning short catches into chunk yards after the catch is the exact ceiling play we needed to flip a 14.8-point underdog deficit."
+        },
+        {
+          "player_name": "Brock Purdy",
+          "position": "QB",
+          "actual_points": 29.32,
+          "projected_points": 20.43,
+          "point_differential": 8.9,
+          "verdict_comment": "When Kyler Murray wasn't an option, Purdy stepped into the spotlight and dissected the defense for 29.32 points (+8.9 over projection). Pairing him with George Kittle (14.8 pts) executed our championship game-theory correlation principle to perfection—stacking high-efficiency passing volume in an elite offensive ecosystem."
+        },
+        {
+          "player_name": "Ladd McConkey",
+          "position": "WR",
+          "actual_points": 17.2,
+          "projected_points": 10.72,
+          "point_differential": 6.5,
+          "verdict_comment": "Following through on our Week 10 lesson to prioritize target-monopoly receivers in the flex, McConkey crushed his 10.72 projection by 6.5 points. His elite route separation and command of third-down targets gave our flex spot WR1 production when our running back room was stretched thin."
+        }
+      ],
+      "lessons_learned": [
+        "Correlation stacks erase underdog deficits: Rolling out Brock Purdy (29.32 pts) alongside George Kittle (14.8 pts) generated 44.12 combined points and single-handedly erased our opponent's pre-game projection edge.",
+        "Full-PPR slot technicians outproduce volatile perimeter vets: Khalil Shakir (20.0 pts) and Ladd McConkey (17.2 pts) proved that high-percentage target share and yards-after-catch reliability beat fading name value like Stefon Diggs (6.0 pts) every single Sunday.",
+        "Two-TE sets are viable in 2-FLEX leagues: Pat Freiermuth's 12.8 bench points proved that an ascending tight end with secure red-zone usage deserves flex consideration over struggling wideouts.",
+        "Zero-touch bench constraints demand early-week RB contingency planning: Surviving a 5.2-point outing from Austin Ekeler worked in Week 13, but playoff survival requires immediate re-insertion of workhorse volume."
+      ],
+      "next_week_priorities": [
+        "Re-anchor the RB1 slot immediately: Slot Derrick Henry straight back into the starting lineup for Week 14 and demote Austin Ekeler out of the starting RB rotation.",
+        "Audit the second FLEX spot between Stefon Diggs, Pat Freiermuth, and Chris Godwin Jr.: Compare Week 14 Vegas implied team totals and opponent slot/TE coverage ranks before automatically trusting Diggs' projection.",
+        "Execute Tuesday defensive streaming and bench cleanup: Cut bait on dead-weight 0.0-point roster cloggers (Jets D/ST or Malik Washington) on the waiver wire to secure a high-floor Week 14/playoff D/ST pairing and an active RB handcuff."
+      ],
+      "saved_at": "2026-12-08T07:01:41.455647-05:00"
+    },
+    "14": {
+      "week": 14,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 108.48,
+      "user_projected": 117.2,
+      "opponent_team_name": "No Longer Hooked On BoNix",
+      "opponent_score": 116.04,
+      "opponent_projected": 101.8,
+      "score_margin": -7.6,
+      "optimal_lineup_points": 119.2,
+      "points_left_on_bench": 10.7,
+      "coach_game_summary": "This 108.5 to 116.0 loss to 'No Longer Hooked On BoNix' is a completely self-inflicted wound, and the tape doesn't lie. We walked into Week 14 as a solid 15.4-point favorite (117.2 projected vs 101.8), and instead of slamming the door shut, we handed the opponent a 7.6-point victory by leaving a massive 0.0-point crater in our starting wide receiver slot with DeVonta Smith. Looking back at our Week 10 accountability mandate, we partially executed—we stayed aggressive on waiver wire volume by slotting in Braelon Allen (8.3 pts) as a handcuff play and riding high-percentage slot target hogs like Khalil Shakir (21.3 pts) and Ladd McConkey (18.0 pts) in shootout scripts. However, we completely failed our own lesson on bench depth efficiency. Leaving 10.7 points on the pine—specifically watching Marvin Harrison Jr. (8.8 pts) and Austin Ekeler (9.8 pts) outproduce our starters while DeVonta Smith gave us an absolute goose egg—directly cost us this matchup. Had we simply swapped Harrison in for Smith, we score 117.3 points and walk away with a W. Championship teams do not tolerate zeroes in the starting lineup.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Marvin Harrison Jr.",
+          "bench_points": 8.8,
+          "started_player": "DeVonta Smith",
+          "starter_points": 0.0,
+          "points_differential": 8.8,
+          "lesson": "A single 8.8-point swap here turns a 7.6-point defeat into a 1.2-point victory. Never leave an inactive, injured, or zero-floor decoy in the starting lineup when a healthy, high-snap perimeter alpha like Harrison is sitting on the bench."
+        },
+        {
+          "bench_player": "Austin Ekeler",
+          "bench_points": 9.8,
+          "started_player": "Braelon Allen",
+          "starter_points": 8.3,
+          "points_differential": 1.5,
+          "lesson": "In a 12-team Full PPR format, pass-catching floor is king. While Braelon Allen provided solid volume (8.3 pts), Ekeler's dedicated third-down and two-minute drill receiving role yielded a superior 9.8-point floor."
+        },
+        {
+          "bench_player": "Pat Freiermuth",
+          "bench_points": 9.2,
+          "started_player": "Stefon Diggs",
+          "starter_points": 8.8,
+          "points_differential": 0.4,
+          "lesson": "When deciding final FLEX spots in full PPR, monitor red-zone target share closely; Freiermuth's reliable intermediate usage slightly edged out Diggs' capped ceiling."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 0.0,
+          "projected_points": 17.9,
+          "point_differential": -17.9,
+          "verdict_comment": "The ultimate matchup killer. Taking a 0.0 against a 17.9-point projection completely torpedoed our weekly floor and single-handedly swung the matchup to our opponent. Whether due to late unavailability or complete erasure from the game plan, eating a zero in Week 14 is unacceptable."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 8.6,
+          "projected_points": 16.53,
+          "point_differential": -7.9,
+          "verdict_comment": "In a Full PPR format without a rushing touchdown, Henry's lack of passing-game involvement leaves him completely vulnerable to game script. Kept out of the end zone, his 8.6 points (-7.9 vs projection) left a massive void in our RB1 anchor slot."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 21.3,
+          "projected_points": 10.24,
+          "point_differential": 11.1,
+          "verdict_comment": "Shakir continues to be the ultimate full-PPR chain-mover and high-efficiency slot weapon. Finishing +11.1 points over his 10.24 projection, he thrived in a high-tempo game script, vacuuming up underneath targets and turning high-percentage catches into elite YAC production."
+        },
+        {
+          "player_name": "Ladd McConkey",
+          "position": "WR",
+          "actual_points": 18.0,
+          "projected_points": 11.94,
+          "point_differential": 6.1,
+          "verdict_comment": "Operating out of the FLEX, McConkey proved why he is the Chargers' alpha separator. Beating his projection by 6.1 points, his elite route-running and target monopoly on money downs gave us the exact ceiling performance we needed to stay competitive."
+        },
+        {
+          "player_name": "Vikings D/ST",
+          "position": "D/ST",
+          "actual_points": 13.0,
+          "projected_points": 7.49,
+          "point_differential": 5.5,
+          "verdict_comment": "Brian Flores' chaotic blitz packages once again overwhelmed the opposing protection schemes. Delivering 13.0 points (+5.5 over projection), the Vikings D/ST manufactured pressure, forced mistakes, and gave us a massive positional edge."
+        }
+      ],
+      "lessons_learned": [
+        "Zero-Tolerance Lineup Auditing: Leaving DeVonta Smith's 0.0 in the starting lineup when 8.8 points from Marvin Harrison Jr. sat on the bench directly cost us a Week 14 win by 7.6 points. Final pre-kickoff active/inactive checks and decoy evaluations are non-negotiable.",
+        "PPR Slot Volume Outperforms Touchdown-Dependent Rushers: Khalil Shakir (21.3 pts) and Ladd McConkey (18.0 pts) carried this roster because high-target slot receivers in full PPR have insulated floors, whereas non-catching backs like Derrick Henry (8.6 pts) bust hard when denied goal-line plunges.",
+        "Pass-Catching RBs Hold the Edge in Close Contests: Austin Ekeler's 9.8 bench points outpaced both Derrick Henry (8.6) and Braelon Allen (8.3), proving that reception volume is the safest stabilizer for RB2/FLEX slots in 12-team PPR."
+      ],
+      "next_week_priorities": [
+        "Verify DeVonta Smith's status immediately ahead of Week 15; if he faces any lingering availability or role concerns, lock Marvin Harrison Jr. or Austin Ekeler into the starting rotation immediately.",
+        "Cut dead roster weight on Tuesday night: With Kyler Murray (0.0 proj) and Chris Godwin Jr. (0.0 proj) contributing nothing on the bench, audit their exact injury statuses and swap any season-ending casualties for high-upside Week 15-17 playoff handcuffs or defensive streamers.",
+        "Optimize Week 15 FLEX deployment by prioritizing full-PPR target share (Shakir, McConkey, Ekeler) over touchdown-dependent volume in low-implied-total games."
+      ],
+      "saved_at": "2026-12-15T07:01:24.042983-05:00"
+    },
+    "15": {
+      "week": 15,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 141.98,
+      "user_projected": 119.2,
+      "opponent_team_name": "Vu-Tang Clan",
+      "opponent_score": 148.74,
+      "opponent_projected": 134.1,
+      "score_margin": -6.8,
+      "optimal_lineup_points": 153.5,
+      "points_left_on_bench": 11.5,
+      "coach_game_summary": "Let's look at the tape without blinking. Dropping a 142.0-point hammer and outscoring our pre-game projection by 22.8 points—only to lose by 6.8 points to Vu-Tang Clan's 148.7—stings like a phantom roughing-the-passer penalty in overtime. First, the accountability report: we corrected our biggest Week 14 catastrophe by auditing DeVonta Smith's health, locking him in for an explosive 19.9-point bounce-back, and keeping Austin Ekeler (2.5 pts) safely quarantined on the bench while Braelon Allen erupted for 20.6 points. However, we completely failed to execute our Tuesday night roster purge: Kyler Murray (0.0 pts) and Chris Godwin Jr. (0.0 pts) are still rotting on this bench like expired milk instead of being converted into high-upside playoff depth. Ultimately, this loss comes down to one fatal 11.5-point lineup decision: Ladd McConkey's uncharacteristic 4.3-point dud in our FLEX while Marvin Harrison Jr. dropped 15.8 points on the pine. Had we deployed Harrison's ceiling, we win this matchup 153.5 to 148.7. We played championship-caliber football across eight of nine slots, but in December, one collapsed slot receiver and unaddressed bench management will send you to the offseason early.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Marvin Harrison Jr.",
+          "bench_points": 15.8,
+          "started_player": "Ladd McConkey",
+          "starter_points": 4.3,
+          "points_differential": 11.5,
+          "lesson": "While our Week 13 and 14 process rightly prioritized Ladd McConkey's full-PPR slot floor, we ignored the ceiling requirement of entering Week 15 as a massive 14.9-point underdog (119.2 vs 134.1 proj). When chasing nearly 15 points in the playoffs, perimeter alpha air-yards and red-zone upside like Marvin Harrison Jr. (15.8 pts) must be strongly weighed against slot receivers facing bracket coverage."
+        },
+        {
+          "bench_player": "Marvin Harrison Jr.",
+          "bench_points": 15.8,
+          "started_player": "Stefon Diggs",
+          "starter_points": 12.4,
+          "points_differential": 3.4,
+          "lesson": "Even if McConkey stayed in the lineup, flexing Marvin Harrison Jr. (15.8 pts) over aging veteran Stefon Diggs (12.4 pts) would have chipped 3.4 points off the deficit. Youth and ascending late-season air-yards trump veteran name brand in December."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Ladd McConkey",
+          "position": "WR",
+          "actual_points": 4.3,
+          "projected_points": 12.79,
+          "point_differential": -8.49,
+          "verdict_comment": "After delivering 17.2 and 18.0 points over the prior two weeks, McConkey hit a brick wall in Week 15, falling 8.49 points short of his 12.79 projection. When an offense stalls out and defensive coordinators bracket the primary slot option, even a PPR target hog can see his floor evaporate."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 25.0,
+          "projected_points": 11.52,
+          "point_differential": 13.48,
+          "verdict_comment": "For the third consecutive week, Shakir proved why high-percentage full-PPR slot technicians are pure gold in this 12-team format. Smashing his 11.52 projection by 13.48 points, he vacuumed up short-to-intermediate targets and turned yards-after-catch into a 25.0-point clinic that nearly carried us across the finish line."
+        },
+        {
+          "player_name": "Braelon Allen",
+          "position": "RB",
+          "actual_points": 20.6,
+          "projected_points": 11.01,
+          "point_differential": 9.59,
+          "verdict_comment": "Staying patient with Allen in the RB2 slot while keeping Austin Ekeler's 2.5 points on the bench was a masterclass call. Allen capitalized on elevated backfield volume and high-value touches to nearly double his 11.01 projection, giving us massive RB2 leverage."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 19.9,
+          "projected_points": 14.73,
+          "point_differential": 5.17,
+          "verdict_comment": "After we emphasized pre-kickoff active/inactive verification following Week 14's zero-point disaster, Smith rewarded our trust by dominating perimeter coverage for 19.9 points (+5.17 vs. projection), proving that healthy alpha route-runners never belong in the doghouse."
+        }
+      ],
+      "lessons_learned": [
+        "Underdog Game Theory Demands Air-Yards Ceiling: Entering the matchup as a 14.9-point underdog (119.2 to 134.1), we needed explosive downfield variance. Leaving Marvin Harrison Jr. (15.8 pts) on the bench for a second straight week while Ladd McConkey posted 4.3 points was the exact 11.5-point swing that turned a 153.5-point victory into a 6.8-point defeat.",
+        "Failing to Purge Dead Bench Weight Limits Tactical Flexibility: For two straight weeks, our action plan demanded cutting Kyler Murray (0.0 pts) and Chris Godwin Jr. (0.0 pts, -8.84 diff). Carrying two zero-point anchors in a 12-team league starved us of streaming defenses and RB injury contingencies.",
+        "Core Starters Delivered Championship Execution: Scoring 142.0 points against a 119.2 projection proves our foundational core—Brock Purdy (22.58), George Kittle (13.8), Khalil Shakir (25.0), Braelon Allen (20.6), and DeVonta Smith (19.9)—is elite. You don't blow up a process that beats projection by 22.8 points; you refine the final FLEX margin."
+      ],
+      "next_week_priorities": [
+        "Promote Marvin Harrison Jr. Into the Week 16 Starting Rotation: After posting 8.8 points on the bench in Week 14 and 15.8 points on the bench in Week 15, Harrison has earned an automatic FLEX start over Stefon Diggs or Ladd McConkey depending on opponent coverage ranks.",
+        "Execute the Overdue Roster Purge on Tuesday Waivers: Drop Chris Godwin Jr. (0.0 pts) and Kyler Murray (0.0 pts)—especially with Bo Nix (21.04 pts) already providing rock-solid QB2 insurance behind Brock Purdy (22.58 pts)—to claim the top Week 16 D/ST streamer and high-upside RB handcuffs.",
+        "Audit RB2/FLEX Touch Guarantees for Week 16: Keep Austin Ekeler (2.5 pts) and Samaje Perine (3.6 pts) firmly glued to the bench or waiver wire, and ride the consolidated touch volume of Derrick Henry (13.4 pts) and Braelon Allen (20.6 pts)."
+      ],
+      "saved_at": "2026-12-22T07:01:23.495228-05:00"
+    },
+    "16": {
+      "week": 16,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 85.34,
+      "user_projected": 116.9,
+      "opponent_team_name": "The PMO Sucks",
+      "opponent_score": 114.66,
+      "opponent_projected": 115.7,
+      "score_margin": -29.3,
+      "optimal_lineup_points": 150.6,
+      "points_left_on_bench": 65.3,
+      "coach_game_summary": "Let's not sugarcoat this tape: Week 16 was an unmitigated lineup management disaster. We dropped a critical playoff matchup 85.3 to 114.7 against 'The PMO Sucks' while leaving a staggering 65.3 points rotting on the pine. Our optimal lineup would have hung 150.6 points and blown the doors off the building. Looking back at our Week 10 Film Room accountability mandates, we succeeded in half the mission—we aggressively worked the waiver wire to secure high-upside contingent backs like Braelon Allen (20.0 pts) and Samaje Perine (31.6 pts). However, we completely failed our own directive on 'Bench depth efficiency' and monitoring pre-game usage projections. Leaving Samaje Perine on the bench when he carried a 15.97-point projection—higher than every single starter on our roster except Brock Purdy—while rolling out Stefon Diggs (10.42 proj) and watching Derrick Henry (0.4 pts) and Purdy (2.64 pts) implode, is how championship runs get derailed. The San Francisco stack collapsed in historic fashion, and our refusal to pivot to higher-projected bench volume cost us the week.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Samaje Perine",
+          "bench_points": 31.6,
+          "started_player": "Stefon Diggs",
+          "starter_points": 1.7,
+          "points_differential": 29.9,
+          "lesson": "Never ignore a massive pre-game projection spike on a pass-catching RB in Full PPR. Perine was projected for 15.97 points—5.55 points higher than Diggs (10.42)—signaling a locked-in workhorse role. Starting Perine in the FLEX alone flips this entire matchup by +29.9 points and wins the week by 0.6 points."
+        },
+        {
+          "bench_player": "Bo Nix",
+          "bench_points": 18.44,
+          "started_player": "Brock Purdy",
+          "starter_points": 2.64,
+          "points_differential": 15.8,
+          "lesson": "In a 4-point passing TD format, dual-threat rushing floors insulate you from catastrophic passing script collapses. Nix delivered a rock-solid 18.44 points on the bench while Purdy's 2.64-point meltdown buried our ceiling."
+        },
+        {
+          "bench_player": "Marvin Harrison Jr.",
+          "bench_points": 18.6,
+          "started_player": "DeVonta Smith",
+          "starter_points": 7.4,
+          "points_differential": 11.2,
+          "lesson": "Alpha boundary target consolidation beats volatile secondary option floors when chasing ceiling in the fantasy playoffs. Harrison erupted for 18.6 points on the bench while Smith was starved for high-value targets."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Brock Purdy",
+          "position": "QB",
+          "actual_points": 2.64,
+          "projected_points": 19.2,
+          "point_differential": -16.6,
+          "verdict_comment": "An unmitigated quarterback catastrophe. Dropping 2.64 points against a 19.20 projection is a complete offensive meltdown driven by turnovers and stalled drives that single-handedly torpedoed our weekly floor."
+        },
+        {
+          "player_name": "Derrick Henry",
+          "position": "RB",
+          "actual_points": 0.4,
+          "projected_points": 15.38,
+          "point_differential": -15.0,
+          "verdict_comment": "When a two-down bellcow gets scripted out or loses early-down momentum without a pass-catching floor in Full PPR, the bottom falls out completely. Scoring 0.4 points against a 15.38 projection is a brutal killer."
+        },
+        {
+          "player_name": "Stefon Diggs",
+          "position": "WR",
+          "actual_points": 1.7,
+          "projected_points": 10.42,
+          "point_differential": -8.7,
+          "verdict_comment": "Classic name-brand trap in the FLEX. Diggs posted a microscopic 1.7 points, proving that dwindling target efficiency cannot be trusted over high-projection RB volume sitting on our own bench."
+        },
+        {
+          "player_name": "George Kittle",
+          "position": "TE",
+          "actual_points": 4.7,
+          "projected_points": 13.1,
+          "point_differential": -8.4,
+          "verdict_comment": "Collateral damage from the Brock Purdy implosion. Kittle was dragged down by San Francisco's offensive ineptitude, finishing 8.4 points below projection and magnifying the downside risk of an uninsulated QB/TE stack."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Khalil Shakir",
+          "position": "WR",
+          "actual_points": 23.3,
+          "projected_points": 11.89,
+          "point_differential": 11.4,
+          "verdict_comment": "Absolute clinic in Full PPR slot efficiency. Shakir nearly doubled his 11.89 projection by operating as the ultimate safety valve and YAC monster, keeping our receiving corps on life support while our primary wideouts disappeared."
+        },
+        {
+          "player_name": "Braelon Allen",
+          "position": "RB",
+          "actual_points": 20.0,
+          "projected_points": 11.54,
+          "point_differential": 8.5,
+          "verdict_comment": "Direct validation of our prior coaching priority to target high-upside contingent backfield volume. Allen smashed his 11.54 projection by capitalizing on heavy touch volume and converting high-value scoring opportunities."
+        },
+        {
+          "player_name": "Jets D/ST",
+          "position": "D/ST",
+          "actual_points": 15.0,
+          "projected_points": 6.9,
+          "point_differential": 8.1,
+          "verdict_comment": "Dominant defensive execution that more than doubled its 6.9-point projection, generating relentless pocket disruption and turnovers to give us a fighting chance despite our offensive craters."
+        }
+      ],
+      "lessons_learned": [
+        "Respect pre-game projection surges on contingent RBs: Samaje Perine carried a 15.97 pre-game projection (second highest on the entire roster behind Purdy). Leaving a projected bellcow on the bench for a 10.42-point projected receiver (Stefon Diggs) is unforgivable process.",
+        "Uninsulated stacks carry lethal downside variance: Starting both Brock Purdy (2.64 pts) and George Kittle (4.7 pts) created a correlated floor collapse that cost us 25.0 combined points against projection.",
+        "Name value means zero in December: Derrick Henry (0.4 pts) and Stefon Diggs (1.7 pts) combined for 2.1 points, proving that current-week touch security and pass-game involvement in Full PPR must always override historical pedigree."
+      ],
+      "next_week_priorities": [
+        "Immediately insert Samaje Perine and Marvin Harrison Jr. into the Week 17 starting lineup over Stefon Diggs, riding verified touch and target momentum into the season finale.",
+        "Pivot to Bo Nix as the primary Week 17 QB starter if San Francisco's offensive environment or Brock Purdy's status shows any lingering vulnerability.",
+        "Cut dead roster weight (Pat Freiermuth and Kyler Murray both sitting at 0.0 projections) on Tuesday night waivers to secure an active backup TE and block our Week 17 opponent from streaming high-upside skill players."
+      ],
+      "saved_at": "2026-12-29T07:01:11.195125-05:00"
+    }
+  }
+}

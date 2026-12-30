@@ -1,5 +1,7 @@
 # 🏈 Mad Dawg's NFL Fantasy Football Agent
 
+> **⏸️ Offseason Status (Shelved December 30, 2026 — \$0.00/mo):** Both 2026 leagues made the playoffs! Cloud Run and Cloud Scheduler have been torn down for the offseason (with 2026 memory archived and Artifact Registry cleaned). See the **[Offseason & 2027 Reactivation Runbook](docs/OFFSEASON_2027_RUNBOOK.md)** to spin it back up in August 2027.
+
 AI-powered senior Fantasy Football analyst managing two ESPN leagues on **Google Cloud Run** with **\$0.00 idle cost**, powered by **Vertex AI Gemini 4 Argon native thinking** (with automatic `gemini-4-neon` (`MEDIUM` thinking), `gemini-4-hydrogen`, `gemini-3.1-pro-preview`, `gemini-3.8-flash`, and `gemini-2.5-pro` failover) with **429 exponential backoff retry** and hosted on **~90% clean renewable wind energy** in `us-central1`.
 
 📖 **[System Architecture Specification](ARCHITECTURE.md)** • 🌐 **[Live Web Portal](https://fantasy-agent-3pky7gmu6q-uc.a.run.app)** • 🛠️ **[Swagger Docs](https://fantasy-agent-3pky7gmu6q-uc.a.run.app/docs)**

@@ -1,0 +1,998 @@
+{
+  "season": 2026,
+  "league_id": 735288,
+  "last_updated": "2026-12-29T07:01:13.751437-05:00",
+  "weeks": {
+    "4": {
+      "week": 4,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 123.72,
+      "user_projected": 126.9,
+      "opponent_team_name": "Like a Good Nabers",
+      "opponent_score": 155.98,
+      "opponent_projected": 120.4,
+      "score_margin": -32.3,
+      "optimal_lineup_points": 125.5,
+      "points_left_on_bench": 1.8,
+      "coach_game_summary": "This was an absolute massacre at the hands of 'Like a Good Nabers', and frankly, we deserved to get blown out. While the raw optimization metrics claim we only left 1.8 points on the table, the film room tells a much darker story about our start/sit philosophy. We benched Alvin Kamara—a guaranteed touch-hog in a high-octane Saints offense—and opted to trot out DJ Moore in the FLEX tied to a completely dysfunctional Chicago passing attack. That 20-point swing single-handedly broke our team's structural integrity. Joe Burrow and Chuba Hubbard showed up with championship-level efficiency, but the bottom of our roster cratered. We absorbed massive duds from our defense, our tight end, and our wideouts. You cannot expect to compete in a 6-pt passing TD league when you bleed double-digit negatives against your opponent's baseline projections. It is time to condense our lineup decisions strictly to volume-secure assets.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Alvin Kamara",
+          "bench_points": 22.8,
+          "started_player": "DJ Moore",
+          "starter_points": 2.7,
+          "points_differential": 20.1,
+          "lesson": "Never bench an elite pass-catching running back for a receiver in an unproven rookie quarterback's offense. Kamara's workload is immune to negative game script. We bet on a broken Chicago offense when we had guaranteed touch volume on the bench."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "DJ Moore",
+          "position": "WR",
+          "actual_points": 2.7,
+          "projected_points": 12.98,
+          "point_differential": -10.28,
+          "verdict_comment": "An abysmal showing. Caleb Williams is currently incapable of sustaining a reliable WR1 week-to-week, heavily plagued by a collapsed offensive line and inaccurate deep-ball timing. Moore is a high-variance asset being suffocated by structural offensive failure."
+        },
+        {
+          "player_name": "Jordan Addison",
+          "position": "WR",
+          "actual_points": 9.1,
+          "projected_points": 14.79,
+          "point_differential": -5.69,
+          "verdict_comment": "Addison returned from injury but failed to command a dominant target share alongside Justin Jefferson. Until he proves he can consistently separate as the definitive WR2 in Sam Darnold's progression reads, he is extremely touchdown dependent."
+        },
+        {
+          "player_name": "Jake Ferguson",
+          "position": "TE",
+          "actual_points": 4.1,
+          "projected_points": 8.14,
+          "point_differential": -4.04,
+          "verdict_comment": "Dak Prescott failed to prioritize Ferguson in the red zone, leaving him with empty-calorie routes. The TE landscape is a wasteland, but scoring 4.1 points in a full-PPR format puts us in a significant early-game deficit."
+        },
+        {
+          "player_name": "Chiefs D/ST",
+          "position": "D/ST",
+          "actual_points": 1.0,
+          "projected_points": 6.51,
+          "point_differential": -5.51,
+          "verdict_comment": "A total bust. The front seven failed to generate game-altering sacks or force multiple turnovers to salvage a negative script. We need aggressive, pressure-heavy defensive units, not name-brand recognition."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 25.9,
+          "projected_points": 16.6,
+          "point_differential": 9.3,
+          "verdict_comment": "Hubbard has been completely revitalized by Andy Dalton stretching the field. With defenses unable to stack the box with impunity, Hubbard capitalized on his bell-cow workload, dominating the backfield touch share and heavily contributing in the passing game. He is a locked-in RB1 until Jonathon Brooks proves otherwise."
+        },
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 25.72,
+          "projected_points": 21.83,
+          "point_differential": 3.89,
+          "verdict_comment": "Burrow executed flawlessly in a high-leverage script. In a league that heavily weights QBs with 6pt passing TDs, his precision in the red zone and connection with his primary reads delivered the exact high-floor ceiling we demand from our franchise cornerstone."
+        }
+      ],
+      "lessons_learned": [
+        "Volume outweighs talent in bad ecosystems: We must prioritize guaranteed backfield touches (Kamara, Hubbard) over wide receivers tethered to volatile offensive lines and rookie quarterbacks.",
+        "The 6-point passing TD format severely amplifies negative output from our skill positions. If our QB performs but our FLEX posts a sub-3 point total, it is impossible to offset the mathematical variance when opponents boom.",
+        "Streaming D/ST is mandatory. Holding an underperforming defense because of their real-life NFL reputation costs us points. We must target units facing bottom-tier offensive lines and turnover-prone backup QBs."
+      ],
+      "next_week_priorities": [
+        "Lock Alvin Kamara permanently into the starting lineup. The Saints' offense operates through him in both the ground game and check-down passing scripts.",
+        "Relegate DJ Moore to the bench immediately. Wait until the Chicago Bears establish a functional passing attack and sustained red-zone trips before deploying him again.",
+        "Scour the waiver wire for matchup-based D/ST streams and monitor the TE wire for high-route-participation options in case Ferguson's red-zone targets do not drastically rebound."
+      ],
+      "saved_at": "2026-10-06T07:00:57.844259-04:00"
+    },
+    "5": {
+      "week": 5,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 100.0,
+      "user_projected": 100.1,
+      "opponent_team_name": "Trophy Wife",
+      "opponent_score": 92.96,
+      "opponent_projected": 125.9,
+      "score_margin": 7.0,
+      "optimal_lineup_points": 108.3,
+      "points_left_on_bench": 8.3,
+      "coach_game_summary": "An ugly win is still a win, but let's not pretend we played a flawless game. We squeaked out a 7-point victory against an opponent who suffered a monumental 32.9-point collapse below their projection. Leaving a zero in the starting lineup with DJ Moore is the kind of unforced error that gets you eliminated in the playoffs, but our cornerstone pieces bailed us out. Joe Burrow capitalized beautifully on the 6-point passing TD format, and James Cook delivered a workhorse masterclass. We survived Kamara's disappearance and Shaheed's floor game, but we need to tighten up our pre-game lineup audits immediately. A win is a win, but the tape shows we have structural leaks to plug.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Jakobi Meyers",
+          "bench_points": 5.7,
+          "started_player": "DJ Moore",
+          "starter_points": 0.0,
+          "points_differential": 5.7,
+          "lesson": "Never take a zero in the starting lineup. With Moore carrying a 0.0 projection into the week, rolling out Jakobi Meyers was the mandatory high-floor pivot. Lineup audits up to kickoff are non-negotiable."
+        },
+        {
+          "bench_player": "Tony Pollard",
+          "bench_points": 5.2,
+          "started_player": "Alvin Kamara",
+          "starter_points": 2.6,
+          "points_differential": 2.6,
+          "lesson": "While starting Kamara was analytically sound based on projection, this highlights the razor-thin margins at RB. Monitoring offensive line matchups and game script dependency is crucial to identifying floor-collapse risks."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Alvin Kamara",
+          "position": "RB",
+          "actual_points": 2.6,
+          "projected_points": 11.17,
+          "point_differential": -8.57,
+          "verdict_comment": "A catastrophic floor game. Script and defensive penetration suffocated his dual-threat ability. We rely on his check-down volume in PPR formats, and when that vanishes, his value plummets."
+        },
+        {
+          "player_name": "Rashid Shaheed",
+          "position": "WR",
+          "actual_points": 4.3,
+          "projected_points": 9.46,
+          "point_differential": -5.16,
+          "verdict_comment": "The quintessential boom/bust profile. If the deep ball doesn't connect, you are left holding the bag. We cannot rely on high-aDOT variance plays when we are protecting a lead or favored."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 32.6,
+          "projected_points": 24.48,
+          "point_differential": 8.12,
+          "verdict_comment": "Absolute surgeon in the pocket. In a league that rewards 6 points per passing touchdown, Burrow is a cheat code when operating at high efficiency. He single-handedly erased our lineup mistakes and broke the opponent's back."
+        },
+        {
+          "player_name": "James Cook III",
+          "position": "RB",
+          "actual_points": 22.8,
+          "projected_points": 15.71,
+          "point_differential": 7.09,
+          "verdict_comment": "Elite touch capitalization. The volume is secure and the red-zone utilization is exactly what we demand from an RB1. He anchored our backfield while Kamara went missing."
+        },
+        {
+          "player_name": "Drake London",
+          "position": "WR",
+          "actual_points": 18.8,
+          "projected_points": 16.02,
+          "point_differential": 2.78,
+          "verdict_comment": "Target hog supreme. London proved his pre-season draft capital was justified, dominating first-read target shares and converting high-leverage looks into steady PPR production."
+        }
+      ],
+      "lessons_learned": [
+        "The 6-point Passing TD Rule is King: Premium QB play heavily skews win probability in this format. Burrow's spike week bailed out an otherwise mediocre roster output.",
+        "Beware High-aDOT Dependency: Rashid Shaheed's low target volume creates a fragile floor. We must anchor our FLEX spots with guaranteed target shares rather than relying on 40-yard prayers.",
+        "Zero-Tolerance for Lineup Zeroes: Check active statuses and projections rigorously up to kickoff. Gifting the opponent a zero slot is fantasy malpractice."
+      ],
+      "next_week_priorities": [
+        "Scour the waiver wire for reliable, high-floor target magnets to insulate our WR and FLEX positions against boom/bust variance.",
+        "Monitor DJ Moore's status heavily; if he is injured or on bye, immediately promote a high-floor replacement.",
+        "Evaluate defensive matchups closely for Alvin Kamara to determine if this week was an anomaly or a structural shift in the offense's ability to sustain drives."
+      ],
+      "saved_at": "2026-10-13T07:01:09.809658-04:00"
+    },
+    "6": {
+      "week": 6,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 119.52,
+      "user_projected": 122.4,
+      "opponent_team_name": "Suit Lion",
+      "opponent_score": 96.5,
+      "opponent_projected": 104.5,
+      "score_margin": 23.0,
+      "optimal_lineup_points": 126.8,
+      "points_left_on_bench": 7.3,
+      "coach_game_summary": "A decisive 23-point victory to keep the streak alive. We executed on the core principles: attacking high-floor touches and leveraging a solid QB performance in a 6-point passing TD format. James Cook and Chuba Hubbard delivered exactly the kind of volume-based dominance we mandate, establishing the ground game and securing a safe floor. DeVonta Smith smashed expectations, reminding us why high-value targets matter. However, accountability requires honesty. We benched Alvin Kamara despite explicit instructions from Week 4 to 'Lock him permanently into the starting lineup.' We got away with it because Tony Pollard only cost us 7.3 points in differential, but that kind of insubordination against our own data-driven mandates cannot happen again. The Jaguars D/ST streamer was an absolute disaster, putting up negative points, highlighting the need to be sharper on defensive matchups. Overall, a win is a win, but we must tighten the screws on defensive streaming and trust our own mandates regarding volume studs.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Alvin Kamara",
+          "bench_points": 14.9,
+          "started_player": "Tony Pollard",
+          "starter_points": 7.6,
+          "points_differential": 7.3,
+          "lesson": "Never bench Alvin Kamara when he is active. He is a usage monster in the Saints offense. We violated our own mandate from Week 4 and got lucky it didn't cost us the matchup."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Tony Pollard",
+          "position": "RB",
+          "actual_points": 7.6,
+          "projected_points": 14.22,
+          "point_differential": -6.62,
+          "verdict_comment": "Negative game script and a sputtering offense limited his touch quality. A painful reminder that running backs in bad offenses carry significant floor risk."
+        },
+        {
+          "player_name": "Jaguars D/ST",
+          "position": "D/ST",
+          "actual_points": -2.0,
+          "projected_points": 5.59,
+          "point_differential": -7.59,
+          "verdict_comment": "A catastrophic streaming choice. The defense bled points and generated zero impact plays. We must target offensive lines that yield high sack rates, not just recognizable team names."
+        },
+        {
+          "player_name": "Jake Ferguson",
+          "position": "TE",
+          "actual_points": 3.3,
+          "projected_points": 7.02,
+          "point_differential": -3.72,
+          "verdict_comment": "Fell victim to a horrific offensive showing from Dallas. Without red-zone trips, his fantasy value evaporates."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "James Cook III",
+          "position": "RB",
+          "actual_points": 24.3,
+          "projected_points": 19.31,
+          "point_differential": 4.99,
+          "verdict_comment": "Cook dominated the backfield touches and delivered the high-floor, high-ceiling output we demand. His involvement in the red zone and passing game makes him a locked-in asset."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 20.5,
+          "projected_points": 13.5,
+          "point_differential": 7.0,
+          "verdict_comment": "Exploited defensive coverage beautifully. When A.J. Brown draws attention, Smith thrives. He capitalized on his target share, proving why he is a must-start in favorable matchups."
+        },
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 19.1,
+          "projected_points": 14.76,
+          "point_differential": 4.34,
+          "verdict_comment": "Volume, volume, volume. Hubbard is the engine of that backfield right now. He took his guaranteed touches and manufactured highly efficient production."
+        }
+      ],
+      "lessons_learned": [
+        "Rule #1 of Fantasy: Obey the established touch mandates. Alvin Kamara is a permanent starter. Period.",
+        "Streaming D/ST requires rigorous analysis of opponent sack rates and implied totals, not just guessing on mediocre defensive units.",
+        "Target share concentration is key; DeVonta Smith and Drake London both see the requisite volume, but Smith had the superior game script and matchup this week."
+      ],
+      "next_week_priorities": [
+        "Scour the waiver wire for a legitimate streaming D/ST facing a bottom-3 offensive line or a rookie QB.",
+        "Assess the tight end landscape. If Ferguson's target share is slipping structurally, we need an immediate contingency plan.",
+        "Ensure Kamara is back in the starting lineup and evaluate FLEX options strictly on guaranteed floor volume."
+      ],
+      "saved_at": "2026-10-25T08:59:20.968626-04:00"
+    },
+    "7": {
+      "week": 7,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 136.98,
+      "user_projected": 116.3,
+      "opponent_team_name": "Townsend  Jazzys ",
+      "opponent_score": 128.98,
+      "opponent_projected": 108.7,
+      "score_margin": 8.0,
+      "optimal_lineup_points": 139.2,
+      "points_left_on_bench": 2.2,
+      "coach_game_summary": "A gritty, hard-fought 8-point victory that validates our core roster construction principles. We executed on our prior mandates: Alvin Kamara was locked into the starting lineup, and we leveraged the 6-point passing TD format by anchoring our squad with Joe Burrow, who delivered an absolute masterclass. Burrow and Tony Pollard completely insulated us against an otherwise disastrous performance from our peripheral starters. However, accountability is non-negotiable. While we fixed our TE situation with Hockenson, we completely failed our D/ST streaming mandate. Starting the Jets defense for a flat zero is unacceptable fantasy malpractice. We survived this week because our superstars carried the heavy water, but leaving points on the field with Jordan Addison's fragile target share almost cost us. We take the win, but we have serious structural tightening to perform before Week 8.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Malik Washington",
+          "bench_points": 6.5,
+          "started_player": "Jordan Addison",
+          "starter_points": 4.3,
+          "points_differential": 2.2,
+          "lesson": "Target share concentration is ruthless. Addison remains a deep-threat accessory in an offense revolving mathematically around Justin Jefferson. We cannot rely on low-volume, high-aDOT targets when we need a guaranteed floor."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Jordan Addison",
+          "position": "WR",
+          "actual_points": 4.3,
+          "projected_points": 10.88,
+          "point_differential": -6.58,
+          "verdict_comment": "Subterranean volume. When you are the third or fourth read in an offense, you are entirely dependent on broken coverage or goal-line fades. This is a fragile floor we cannot trust in close matchups."
+        },
+        {
+          "player_name": "Jets D/ST",
+          "position": "D/ST",
+          "actual_points": 0.0,
+          "projected_points": 7.16,
+          "point_differential": -7.16,
+          "verdict_comment": "A grotesque failure of analysis. We rested on brand name rather than ruthlessly attacking Vegas implied totals and opponent offensive line vulnerabilities. A zero from the D/ST slot is unforgivable."
+        },
+        {
+          "player_name": "Harrison Butker",
+          "position": "K",
+          "actual_points": 3.0,
+          "projected_points": 10.31,
+          "point_differential": -7.31,
+          "verdict_comment": "Kicker variance strikes again due to red-zone efficiency and game script. When an offense caps off drives with touchdowns instead of stalling at the 20, the kicker suffers."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 36.88,
+          "projected_points": 23.62,
+          "point_differential": 13.26,
+          "verdict_comment": "This is exactly why we prioritize elite pocket passers in a 6-point passing TD format. Burrow navigated the pocket with surgical precision, exploiting defensive vulnerabilities for massive spike-week production. He is the engine of this roster."
+        },
+        {
+          "player_name": "Tony Pollard",
+          "position": "RB",
+          "actual_points": 36.5,
+          "projected_points": 13.81,
+          "point_differential": 22.69,
+          "verdict_comment": "An absolute workload monster. Pollard absorbed the touch mandates we demand from our FLEX spot, dominating the backfield snap share and generating high-value touches in both the ground and passing game. A truly elite performance."
+        }
+      ],
+      "lessons_learned": [
+        "The 6-point Passing TD Rule remains our ultimate edge. Burrow's 36.88 points single-handedly erased dud performances from our D/ST, K, and WR2. Elite QB play is not a luxury here; it is the core win condition.",
+        "FLEX spots must be anchored by touches, not air yards. Pollard's 36.5 points demonstrated the ceiling of a high-volume RB, sharply contrasting with Addison's 4.3 points of high-aDOT fragility.",
+        "Name-brand defenses are a trap. The Jets D/ST zero underscores that we must stream strictly based on opponent implied totals, sack rates, and rookie QBs, completely ignoring defensive reputation."
+      ],
+      "next_week_priorities": [
+        "Immediately target a new D/ST streamer on the waiver wire. Look exclusively for defenses playing at home against bottom-tier offensive lines or backup quarterbacks.",
+        "Evaluate the WR2/FLEX rotation. With DeVonta Smith and DJ Moore scoring zero on the bench (likely bye weeks or injuries), we need to ensure our lineup is insulated with high-floor target hogs moving forward, pushing Addison to the bench."
+      ],
+      "saved_at": "2026-11-01T06:50:51.107355-05:00"
+    },
+    "9": {
+      "week": 9,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 116.64,
+      "user_projected": 130.8,
+      "opponent_team_name": "Wentz Black Bears",
+      "opponent_score": 158.88,
+      "opponent_projected": 133.6,
+      "score_margin": -42.2,
+      "optimal_lineup_points": 126.5,
+      "points_left_on_bench": 9.9,
+      "coach_game_summary": "Look at the tape and don't blink. We took a 42.3-point buzzsaw to the chest against Wentz Black Bears (158.9 to 116.6), and even our mathematical optimal lineup (126.5) wouldn't have saved us from their nuclear outlier week. However, a true champion doesn't hide behind opponent variance—we audit our own execution. First, the accountability report: we successfully executed our Week 6 and Week 7 mandate on D/ST streaming, pivoting away from dead-weight name brands to the Jaguars D/ST, who delivered a smash 12.0-point performance (+3.5 over projection). We also obeyed the Week 6 mandate to keep Alvin Kamara locked into the FLEX and upgraded our TE slot with T.J. Hockenson. Where did we fail our own rules? In Week 7, we explicitly ordered Jordan Addison to the bench to insulate our WR2 slot with high-floor target hogs. With DeVonta Smith and Tony Pollard inactive/on bye (0.0 projections), we let Addison creep back into the starting lineup over Jakobi Meyers and Makai Lemon—and Addison burned us again with a pathetic 4.8 points. Joe Burrow (35.54 pts) continues to prove our 6-point passing TD thesis is gold, but when our entire skill core (Kamara, London, Hubbard, Hockenson) simultaneously falls 3 to 6 points short of expectation, you get blown off the field. Flush the loss, fix the WR2 leak, and get ready for Week 10.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Makai Lemon",
+          "bench_points": 12.1,
+          "started_player": "Jordan Addison",
+          "starter_points": 4.8,
+          "points_differential": 7.3,
+          "lesson": "We violated our own Week 7 directive. We knew Jordan Addison's high-aDOT, secondary-option profile carried massive bust risk, yet we started him over Makai Lemon (12.1 pts) and Jakobi Meyers (10.5 pts). Stop chasing boom/bust air yards when steady, chain-moving volume is sitting right there on our bench."
+        },
+        {
+          "bench_player": "Jakobi Meyers",
+          "bench_points": 10.5,
+          "started_player": "Alvin Kamara",
+          "starter_points": 7.9,
+          "points_differential": 2.6,
+          "lesson": "While starting Alvin Kamara in the FLEX is sound process 95% of the time in Full PPR, anemic offensive efficiency capped his ceiling at 7.9 points, whereas Jakobi Meyers delivered his customary 10.5-point target-hog floor right on projection (10.59)."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Jordan Addison",
+          "position": "WR",
+          "actual_points": 4.8,
+          "projected_points": 10.91,
+          "point_differential": -6.11,
+          "verdict_comment": "A repeat offender. Playing third fiddle in the target pecking order behind Justin Jefferson and T.J. Hockenson leaves Addison completely dependent on deep-ball variance. When the splash play doesn't connect, he hands you a 4.8-point anchor."
+        },
+        {
+          "player_name": "Drake London",
+          "position": "WR",
+          "actual_points": 11.8,
+          "projected_points": 16.45,
+          "point_differential": -4.65,
+          "verdict_comment": "11.8 points won't kill you, but falling 4.65 points short of a WR1 projection hurts when the opponent drops 158.9. Without a red-zone touchdown or double-digit reception volume to pad his Full PPR line, he delivered a mid-tier WR2 finish."
+        },
+        {
+          "player_name": "Alvin Kamara",
+          "position": "RB",
+          "actual_points": 7.9,
+          "projected_points": 12.3,
+          "point_differential": -4.4,
+          "verdict_comment": "When the offense stalls out and fails to manufacture high-percentage checkdowns or goal-line looks, even an elite touch monster like Kamara gets squeezed down to a pedestrian 7.9-point floor."
+        },
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 13.6,
+          "projected_points": 17.89,
+          "point_differential": -4.29,
+          "verdict_comment": "13.6 points is solid RB2 production in a vacuum, but carrying a lofty 17.89 projection requires either multi-touchdown equity or heavy pass-game usage, neither of which materialized at the level needed to keep pace in a shootout."
+        },
+        {
+          "player_name": "T.J. Hockenson",
+          "position": "TE",
+          "actual_points": 7.3,
+          "projected_points": 10.69,
+          "point_differential": -3.39,
+          "verdict_comment": "Starting both Hockenson and Addison capped our upside by over-indexing on secondary pieces of the Minnesota passing attack. Without a red-zone score, Hockenson's 7.3 points left us trailing projection."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 35.54,
+          "projected_points": 26.17,
+          "point_differential": 9.37,
+          "verdict_comment": "In a 6-point passing TD format, Joe Burrow is a cheat code. Dropping 35.54 points (+9.37 vs projection) through surgical pocket execution and relentless red-zone passing volume, he single-handedly kept our scoreboard respectable while the rest of the roster sleepwalked."
+        },
+        {
+          "player_name": "Jaguars D/ST",
+          "position": "D/ST",
+          "actual_points": 12.0,
+          "projected_points": 8.5,
+          "point_differential": 3.5,
+          "verdict_comment": "Direct accountability payoff. After preaching for two straight weeks to abandon name-brand defenses and stream strictly by matchup and pressure metrics, the Jaguars D/ST stepped up with 12.0 points, validating our streaming blueprint."
+        }
+      ],
+      "lessons_learned": [
+        "Enforce Our Own Rulings: In Week 7 we identified Jordan Addison as a volatile bench candidate, yet we left him in the starting lineup in Week 9 while Makai Lemon (12.1 pts) and Jakobi Meyers (10.5 pts) produced on the pine. When a player proves they lack target share insulation, believe the tape.",
+        "Avoid Unstacked Secondary Pass-Catchers: Starting both Jordan Addison and T.J. Hockenson without the Minnesota quarterback meant cannibalizing our own ceiling. Unless an offense erupts for 35+ real-life points, two non-alpha pass catchers on the same team will rarely pay off simultaneously.",
+        "Streaming D/ST Discipline Works: Pivoting to the Jaguars D/ST netted 12.0 points (+3.5 diff), proving that targeting matchup-driven pressure and turnover probability beats holding stagnant defensive brands."
+      ],
+      "next_week_priorities": [
+        "Reinstate Elite Volume Studs: Get DeVonta Smith and Tony Pollard immediately back into the starting rotation for Week 10 assuming active statuses, permanently demoting Jordan Addison to bench depth.",
+        "Package Bench WR Depth for an Elite Consolidation Upgrade: In a 10-team, 1-FLEX league, having DJ Moore, Jakobi Meyers, Makai Lemon, and Jordan Addison rotting on the bench does nothing for our starting ceiling. Package two bench WRs with an RB to acquire a true tier-one RB1 or WR1.",
+        "Continue Aggressive D/ST & Kicker Streaming: Evaluate the Week 10 slate for the Jaguars D/ST and Matt Gay; if either faces a top-10 offense or hostile weather, pivot immediately on Tuesday night waivers to a home favorite with an implied team total over 24 points."
+      ],
+      "saved_at": "2026-11-10T07:02:26.354228-05:00"
+    },
+    "11": {
+      "week": 11,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 134.8,
+      "user_projected": 145.6,
+      "opponent_team_name": "Tittsburg Feelers",
+      "opponent_score": 119.96,
+      "opponent_projected": 141.4,
+      "score_margin": 14.8,
+      "optimal_lineup_points": 142.5,
+      "points_left_on_bench": 7.7,
+      "coach_game_summary": "Another week, another dominant 14.8-point victory over the Tittsburg Feelers, pushing our championship juggernaut forward while leaving a razor-thin 7.7 points on the bench. Let's talk accountability first: our front office executed our Week 9 directives with ruthless precision. Jordan Addison is no longer haunting this roster, freeing T.J. Hockenson (11.5 pts) to operate without cannibalizing our own ceiling. We reinstated Tony Pollard and DeVonta Smith into the starting lineup, elevated DJ Moore off the pine to capture his 23.1-point eruption, and replaced Matt Gay with Jake Bates attached to Detroit's high-octane indoors attack. However, two structural flaws lingered on the Week 11 tape: we got slightly complacent holding the Jaguars D/ST (5.0 pts) rather than aggressively streaming a premier pass-rush matchup, and we failed to consolidate our bench WR depth (Khalil Shakir's 15.3 pts and Jakobi Meyers' 12.5 pts sitting unused) into an elite starter before kickoff. Even with Tony Pollard (-9.8 vs proj) and DeVonta Smith (-4.3 vs proj) hitting game-script turbulence, Chuba Hubbard (26.0 pts) and DJ Moore carried the banner, while Joe Burrow (23.9 pts) provided the steady 6-point passing TD bedrock that makes this roster nearly impossible to beat.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Khalil Shakir",
+          "bench_points": 15.3,
+          "started_player": "DeVonta Smith",
+          "starter_points": 9.1,
+          "points_differential": 6.2,
+          "lesson": "When Dalton Kincaid (0.0 pts, inactive) is out of the Buffalo lineup, Khalil Shakir's slot target share and high-percentage PPR reception floor skyrocket; prioritize hyper-targeted slot alphas in pass-heavy offenses over secondary perimeter receivers facing run-heavy game scripts."
+        },
+        {
+          "bench_player": "Jakobi Meyers",
+          "bench_points": 12.5,
+          "started_player": "Tony Pollard",
+          "starter_points": 11.0,
+          "points_differential": 1.5,
+          "lesson": "While starting a projected 20.8-point bellcow RB in the FLEX is sound process, negative game script capped Pollard's rushing ceiling while Meyers feasted on garbage-time PPR targets as his offense's undisputed WR1."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Tony Pollard",
+          "position": "RB",
+          "actual_points": 11.0,
+          "projected_points": 20.81,
+          "point_differential": -9.8,
+          "verdict_comment": "Pollard's 20.81-point projection evaporated due to a sluggish offensive environment, lack of red-zone scoring trips, and trailing game script that abandoned the ground attack early. Without a touchdown or heavy dump-off volume, his efficiency cratered."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 9.1,
+          "projected_points": 13.38,
+          "point_differential": -4.3,
+          "verdict_comment": "As the secondary perimeter option in an offense that leans heavily on the ground game and A.J. Brown when playing with a lead, Smith suffered from low overall pass volume and couldn't find the end zone to salvage a modest target share."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 26.0,
+          "projected_points": 20.7,
+          "point_differential": 5.3,
+          "verdict_comment": "Hubbard was an absolute workhorse bellcow, dominating backfield snaps, early-down carries, and high-value goal-line touches to smash his lofty 20.7-point projection by +5.3 points. In a 10-team league where touch insulation is king, his consolidated volume anchored our entire RB room."
+        },
+        {
+          "player_name": "DJ Moore",
+          "position": "WR",
+          "actual_points": 23.1,
+          "projected_points": 13.71,
+          "point_differential": 9.4,
+          "verdict_comment": "After rotting on the bench in prior weeks, putting Moore back into the starting lineup paid massive dividends (+9.4 vs projection). Operating as the undisputed alpha target earner with manufactured touches and downfield command, he single-handedly erased the underperformance of DeVonta Smith."
+        },
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 23.9,
+          "projected_points": 28.22,
+          "point_differential": -4.3,
+          "verdict_comment": "Even when falling 4.3 points shy of a massive 28.22-point projection, Burrow delivered 23.9 points of rock-solid security. In this 6-point passing TD format, his elite dropback volume and red-zone passing efficiency remain the foundational floor of our weekly game plan."
+        }
+      ],
+      "lessons_learned": [
+        "Accountability & Roster Pruning Pay Off: Cutting bait on volatile secondary pieces like Jordan Addison and inserting DJ Moore into the starting lineup unlocked +9.4 points over expectation and kept our points left on the bench to a microscopic 7.7 points.",
+        "Injury Correlation Spikes Slot Value: With Dalton Kincaid sidelined (0.0 pts on our bench), Khalil Shakir absorbed the middle-of-the-field targets to post 15.3 points. Always track internal team injury cascades when deciding between WR2/FLEX starters.",
+        "Don't Overstay a D/ST Streamer's Welcome: After the Jaguars D/ST gave us 12.0 points in Week 9, holding them into Week 11 netted a mediocre 5.0 points (-2.1 diff). Defenses are one-week rentals unless proven otherwise.",
+        "Projections Over-Index on Bad Offenses: Tony Pollard's 20.81-point projection was inflated for an RB attached to a bottom-tier scoring offense; raw touch projections must be discounted when the team's Vegas implied total is depressed."
+      ],
+      "next_week_priorities": [
+        "Re-Verify Drake London's Active Status: With London posting 0.0 on his Week 11 bye/inactive slot, lock him straight back into the WR2/FLEX rotation for Week 12 ahead of DeVonta Smith or Tony Pollard if his matchup and health check out.",
+        "Execute the 2-for-1 Consolidation Trade Before the Deadline: We still have Khalil Shakir (15.3 pts), Jakobi Meyers (12.5 pts), and Alvin Kamara (7.2 pts) sitting on the bench in a 1-FLEX format. Package Pollard or Smith plus Shakir/Meyers to a depth-starved manager for an elite top-5 WR or RB.",
+        "Cut the Jaguars D/ST & Stream Week 12 Matchups: Hit the Tuesday waiver wire to replace Jacksonville D/ST with a unit facing a backup quarterback, high-sack offensive line, and an opponent implied team total under 18.5 points."
+      ],
+      "saved_at": "2026-11-24T07:02:18.416731-05:00"
+    },
+    "12": {
+      "week": 12,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 186.74,
+      "user_projected": 127.9,
+      "opponent_team_name": "Gone in 60 Saquons ",
+      "opponent_score": 118.86,
+      "opponent_projected": 126.7,
+      "score_margin": 67.9,
+      "optimal_lineup_points": 188.9,
+      "points_left_on_bench": 2.2,
+      "coach_game_summary": "Step up to the podium and look at that scoreboard: 186.7 to 118.9. We didn't just beat 'Gone in 60 Saquons'; we dismantled their championship hopes by 67.8 points and sent them to the shadow realm. More importantly, let's talk about film room accountability. In Week 10, we left a sloppy 17.5 points on the bench and vowed to tighten our lineup efficiency by focusing on red-zone usage share and defensive matchup pairings. This week? We executed at an elite 98.8% efficiency clip, leaving a microscopic 2.2 points on the pine. We nailed the bench calls on collapsing floors like DJ Moore (3.5 pts) and Alvin Kamara (2.3 pts), while unleashing double-nuclear eruptions from Chuba Hubbard (44.0 pts) and DeVonta Smith (43.0 pts). Even in a 6-point passing TD league where Joe Burrow underperformed his lofty projection by 6.2 points, our positional dominance across RB, WR, and TE rendered the opponent's effort completely irrelevant. That is how a perennial champion adjusts the tape and dominates a league.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Tony Pollard",
+          "bench_points": 14.2,
+          "started_player": "Jakobi Meyers",
+          "starter_points": 12.0,
+          "points_differential": 2.2,
+          "lesson": "While starting Drake London in the FLEX and Jakobi Meyers at WR2 was a sound PPR process play, shifting London to WR2 and flexing Tony Pollard (or starting DK Metcalf's 12.6 pts over Meyers) would have netted an extra 2.2 points. Still, a 2.2-point differential across an entire roster represents near-flawless lineup optimization."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 21.14,
+          "projected_points": 27.36,
+          "point_differential": -6.22,
+          "verdict_comment": "Scoring 21.14 points isn't a disaster in standard formats, but in this 6-point passing TD league where Burrow was projected for 27.36, falling short by 6.22 points is a notable mild misfire. Stalled red-zone drives and settling for field goals capped what should have been a 30-point ceiling outing."
+        },
+        {
+          "player_name": "Jaguars D/ST",
+          "position": "D/ST",
+          "actual_points": 2.0,
+          "projected_points": 6.7,
+          "point_differential": -4.7,
+          "verdict_comment": "Our only true blemish in the starting lineup. Jacksonville failed to generate consistent quarterback pressure or takeaways, bleeding yardage and points to finish 4.7 points below expectation. We will not carry a low-floor unit into the fantasy playoffs."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 44.0,
+          "projected_points": 17.55,
+          "point_differential": 26.45,
+          "verdict_comment": "An absolute bellcow clinic. Hubbard obliterated his 17.55 projection by 26.45 points through sheer workhorse volume and goal-line monopoly. When a back owns the snap share and converts red-zone touches into paydirt at this rate, he single-handedly breaks the matchup slate."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 43.0,
+          "projected_points": 14.28,
+          "point_differential": 28.72,
+          "verdict_comment": "Pure ceiling detonation. Smith outscored his projection by nearly 29 points, feasting on high-value downfield targets and PPR reception volume. We applied our Week 10 lesson to chase shootout ceilings and elite route-runners, and Smith rewarded us with a week-winning eruption."
+        },
+        {
+          "player_name": "T.J. Hockenson",
+          "position": "TE",
+          "actual_points": 18.3,
+          "projected_points": 10.89,
+          "point_differential": 7.41,
+          "verdict_comment": "While Dalton Kincaid rotted on our bench with 3.3 points, Hockenson provided a massive positional edge, beating his projection by 7.41 points. His elite target share over the middle of the field in a pass-friendly script gives us a true difference-maker at a wasteland position."
+        }
+      ],
+      "lessons_learned": [
+        "Accountability breeds efficiency: Applying our Week 10 lesson on red-zone usage and defensive pairings slashed our points left on the bench from 17.5 down to a razor-sharp 2.2 points.",
+        "Trust volume over name value: Keeping struggling veterans like DJ Moore (3.5 pts) and Alvin Kamara (2.3 pts) glued to the bench in favor of high-usage weapons like Chuba Hubbard and Drake London prevented massive landmines from derailing our score.",
+        "Streaming D/ST requires ruthless turnover: Relying on a mediocre real-life defense like the Jaguars D/ST (2.0 pts) leaves free margin on the table; we must aggressively stream defenses facing backup quarterbacks and bottom-five offensive lines."
+      ],
+      "next_week_priorities": [
+        "Dump Jaguars D/ST on Tuesday night waivers and secure a top-tier Week 13 defensive streamer with a high sack-and-turnover floor.",
+        "Monitor DK Metcalf (12.6 pts) and Tony Pollard (14.2 pts) vs. Jakobi Meyers (12.0 pts) for the final WR2/FLEX alignment in Week 13 based on Vegas implied team totals and cornerback matchups.",
+        "Trim dead roster weight: With Kendre Miller logging 0.0 points and Dalton Kincaid struggling at 3.3 points, audit the waiver wire for high-upside RB handcuffs and playoff-schedule D/ST stashes ahead of the stretch run."
+      ],
+      "saved_at": "2026-12-01T07:01:06.339521-05:00"
+    },
+    "13": {
+      "week": 13,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 107.04,
+      "user_projected": 137.1,
+      "opponent_team_name": "Like a Good Nabers",
+      "opponent_score": 116.26,
+      "opponent_projected": 130.8,
+      "score_margin": -9.2,
+      "optimal_lineup_points": 119.9,
+      "points_left_on_bench": 12.9,
+      "coach_game_summary": "This 107.0 to 116.3 defeat is a textbook case of self-inflicted wounds and a refusal to execute the Tuesday night game plan. Let's look at the accountability tape: in both Week 11 and Week 12, our number one directive was to cut bait on the Jaguars D/ST and stream a high-floor defense. We ignored that mandate for two straight weeks, trotted Jacksonville out there again, and ate a pathetic 1.0-point dud (-4.6 vs. projection). Second, our Week 12 action plan explicitly called for evaluating Jakobi Meyers for the FLEX over Tony Pollard. We left Meyers (17.3 pts) and PPR machine Khalil Shakir (20.0 pts) rotting on the pine while Pollard plodded to 11.7 points. Yes, we nailed the lesson of keeping decaying veterans Alvin Kamara (1.5 pts) and DJ Moore (7.5 pts) glued to the bench, and Drake London (22.8 pts) balled out as our WR1. Furthermore, Joe Burrow cratering for 10.24 points (-12.7 diff) in a 6-point passing TD format broke our ceiling. But championship banners aren't hung on excuses—we had 119.9 optimal points available on this roster. Had we simply plugged in Shakir or Meyers at FLEX and cut the Jaguars D/ST as instructed, we walk out of Week 13 with a comfortable victory. Complacency at the bottom of the lineup just cost us a win.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Khalil Shakir",
+          "bench_points": 20.0,
+          "started_player": "Tony Pollard",
+          "starter_points": 11.7,
+          "points_differential": 8.3,
+          "lesson": "In a full-PPR format, slot target hogs attached to elite quarterbacks trump grinders on low-scoring offenses. Starting Shakir over Pollard in the FLEX nets +8.3 points and cuts our losing margin down to less than a point."
+        },
+        {
+          "bench_player": "Jakobi Meyers",
+          "bench_points": 17.3,
+          "started_player": "Tony Pollard",
+          "starter_points": 11.7,
+          "points_differential": 5.6,
+          "lesson": "We specifically flagged the Pollard vs. Meyers FLEX dilemma in our Week 12 priorities and still defaulted to running back projections. Meyers' uncontested perimeter target share yielded 17.3 points, proving once again that high-volume receivers own the FLEX in PPR."
+        },
+        {
+          "bench_player": "Dalton Kincaid",
+          "bench_points": 14.1,
+          "started_player": "T.J. Hockenson",
+          "starter_points": 10.8,
+          "points_differential": 3.3,
+          "lesson": "Hockenson delivered a respectable 10.8 points, so starting him wasn't a process error, but Kincaid's 14.1-point bounce-back (+6.0 over projection) shows Buffalo's passing attack is healthy and gives us legitimate two-TE leverage."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 10.24,
+          "projected_points": 22.96,
+          "point_differential": -12.7,
+          "verdict_comment": "An absolute catastrophe in a 6-point passing touchdown league. Projected for nearly 23 points, Burrow was suffocated for a measly 10.24 points (-12.7 diff), erasing our positional advantage and digging a massive 12-point hole right at the top of the ticket."
+        },
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 13.2,
+          "projected_points": 19.23,
+          "point_differential": -6.0,
+          "verdict_comment": "Hubbard was projected like an elite bellcow at 19.23 points, but stalled drives and a lack of goal-line conversion capped his ceiling at 13.2 points (-6.0 diff). Solid RB2 floor, but nowhere near the week-winning volume baked into his projection."
+        },
+        {
+          "player_name": "Tony Pollard",
+          "position": "RB",
+          "actual_points": 11.7,
+          "projected_points": 16.89,
+          "point_differential": -5.2,
+          "verdict_comment": "Game script and offensive ineptitude strangled Pollard's upside once again. Falling 5.2 points short of his 16.89 projection in the FLEX slot while Shakir (20.0) and Meyers (17.3) erupted on our bench was the decisive lineup error of Week 13."
+        },
+        {
+          "player_name": "Jaguars D/ST",
+          "position": "D/ST",
+          "actual_points": 1.0,
+          "projected_points": 5.56,
+          "point_differential": -4.6,
+          "verdict_comment": "Unforgivable roster negligence. After logging 5.0 points in Week 11 and 2.0 points in Week 12, keeping this bottom-tier unit in the starting lineup for Week 13 yielded 1.0 point. That is three straight weeks of burning free points by ignoring Tuesday waiver wire duties."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Drake London",
+          "position": "WR",
+          "actual_points": 22.8,
+          "projected_points": 15.5,
+          "point_differential": 7.3,
+          "verdict_comment": "The lone alpha starter who showed up with championship conviction. London commanded heavy target volume across the intermediate middle and in the red zone, smashing his 15.5-point projection by +7.3 points to single-handedly keep this matchup within striking distance."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 16.0,
+          "projected_points": 16.75,
+          "point_differential": -0.8,
+          "verdict_comment": "While practically every other starter on the roster imploded below expectation, Smith delivered a steady, professional 16.0-point PPR floor right in line with his 16.75 projection, stabilizing our wide receiver corps alongside London."
+        }
+      ],
+      "lessons_learned": [
+        "Inaction on Known Roster Flaws Costs Games: Failing to execute our Week 11 and Week 12 mandate to drop the Jaguars D/ST (1.0 pt) and audit the Tony Pollard FLEX spot (11.7 pts) directly handed our opponent a 9.2-point victory when we had 12.9 points sitting on the bench.",
+        "Full-PPR FLEX Belongs to High-Floor Target Earners: Khalil Shakir (20.0 pts) and Jakobi Meyers (17.3 pts) have repeatedly outperformed our RB3 options. Stop chasing inflated ESPN running back projections in a 1-FLEX full-PPR format.",
+        "Our Veteran Bench Discipline Remains Spot-On: Keeping Alvin Kamara (1.5 pts), Kendre Miller (1.8 pts), and DJ Moore (7.5 pts) on the bench prevented an absolute blowout. Continue to ignore name value on decaying offenses."
+      ],
+      "next_week_priorities": [
+        "MANDATORY TUESDAY WAIVER EXECUTION: Drop the Jaguars D/ST immediately—no excuses, no delays. Claim the highest-ranked Week 14 defensive streamer facing a bottom-five offense or backup quarterback.",
+        "Promote Khalil Shakir or Jakobi Meyers into the Starting FLEX: Bench Tony Pollard heading into Week 14 and lock in Shakir or Meyers based on Vegas implied totals and slot cornerback matchups.",
+        "Clear Dead Bench Weight for Playoff Depth: Cut Kendre Miller (1.8 pts) and use that roster spot to stash a Week 15-17 playoff D/ST or a high-upside RB handcuff on an elite offense."
+      ],
+      "saved_at": "2026-12-08T07:01:27.891823-05:00"
+    },
+    "14": {
+      "week": 14,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 161.08,
+      "user_projected": 140.1,
+      "opponent_team_name": "Trophy Wife",
+      "opponent_score": 121.38,
+      "opponent_projected": 126.9,
+      "score_margin": 39.7,
+      "optimal_lineup_points": 184.9,
+      "points_left_on_bench": 23.8,
+      "coach_game_summary": "A 39.7-point blowout victory over Trophy Wife (161.1 to 121.4) looks like a masterpiece on the surface, powered by an absolute avalanche from our three-headed running back monster of Chuba Hubbard (39.5 pts), James Cook III (26.7 pts), and Tony Pollard (24.8 pts), alongside a target-monopolizing masterclass from Drake London (26.6 pts). However, champions don't let big scoreboards mask sloppy operational discipline. Let's talk accountability: while we successfully trimmed dead weight like Alvin Kamara and Kendre Miller off the roster per our Week 13 mandate, we completely failed to execute on our other core directives. First, we left DeVonta Smith in the starting WR2 slot to drop a goose egg (0.0 pts on a 17.9-point projection) while Jakobi Meyers (23.8 pts), Khalil Shakir (21.3 pts), and DJ Moore (20.0 pts) erupted on our bench—costing us 23.8 points of optimal ceiling. Second, we ignored three straight weeks of directives to cut the Jaguars D/ST; yes, they bailed us out with 10.0 points this week, but rewarding bad process is how dynasties die in the playoffs. Third, keeping Tony Pollard in the FLEX paid off handsomely (24.8 pts), proving his bell-cow volume still commands respect, even though Shakir and Meyers once again cleared 20+ full-PPR points on the pine. Bottom line: our elite RB/WR core is championship-caliber, but going into Week 15 playoffs, zero-point landmines in the starting lineup will end our season instantly.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Jakobi Meyers",
+          "bench_points": 23.8,
+          "started_player": "DeVonta Smith",
+          "starter_points": 0.0,
+          "points_differential": 23.8,
+          "lesson": "For two consecutive weeks, our Film Room explicitly mandated promoting high-floor, high-target-share full-PPR monsters Jakobi Meyers (23.8 pts) or Khalil Shakir (21.3 pts) into the starting lineup. Leaving DeVonta Smith in to take a 0.0-point zero while three bench receivers dropped 20.0+ points (Meyers 23.8, Shakir 21.3, DJ Moore 20.0) is an inexcusable lineup-check failure that cannot be repeated in single-elimination playoff weeks."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 0.0,
+          "projected_points": 17.9,
+          "point_differential": -17.9,
+          "verdict_comment": "An unmitigated disaster at -17.9 vs. projection. Taking a complete 0.0-point bagel in a starting WR slot when you have Jakobi Meyers (23.8 pts), Khalil Shakir (21.3 pts), and DJ Moore (20.0 pts) screaming for snaps on the bench is the exact type of unforced error that turns a 184.9-point historic ceiling into a vulnerable lineup in tighter playoff matchups."
+        },
+        {
+          "player_name": "Joe Burrow",
+          "position": "QB",
+          "actual_points": 14.68,
+          "projected_points": 22.22,
+          "point_differential": -7.5,
+          "verdict_comment": "In a 6-point passing TD league where elite QBs regularly post 25-30+ points, Burrow's 14.68-point dud (-7.5 vs. projection) was a major drag on our ceiling. Fortunately, he still outscored bench backup Fernando Mendoza (10.34 pts), and our running backs absorbed the blow, but we need Burrow's multi-TD ceiling back immediately for Week 15."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 39.5,
+          "projected_points": 22.57,
+          "point_differential": 16.9,
+          "verdict_comment": "Hubbard put the entire franchise on his back with a nuclear 39.5-point eruption (+16.9 over his already massive 22.57 projection). Owning complete bell-cow monopolization of Carolina's backfield touches, goal-line carries, and check-down targets, he single-handedly erased our WR2 goose egg and buried Trophy Wife before the late slate even finished."
+        },
+        {
+          "player_name": "Drake London",
+          "position": "WR",
+          "actual_points": 26.6,
+          "projected_points": 13.45,
+          "point_differential": 13.2,
+          "verdict_comment": "Doubling his pre-game projection (+13.2 differential), London operated as an unstoppable alpha target funnel. In a full-PPR format, his dominant first-read target share and red-zone contested-catch utilization give us a rock-solid WR1 anchor capable of matching any receiver in the league."
+        },
+        {
+          "player_name": "James Cook III",
+          "position": "RB",
+          "actual_points": 26.7,
+          "projected_points": 17.5,
+          "point_differential": 9.2,
+          "verdict_comment": "Cook delivered an electric 26.7-point clinic (+9.2 over projection), thriving as an explosive dual-threat weapon in Buffalo's high-octane offense. When paired with Hubbard (39.5 pts) and Pollard (24.8 pts), our RB room generated a staggering 91.0 combined points."
+        }
+      ],
+      "lessons_learned": [
+        "Pre-Kickoff Active Roster Audits Are Non-Negotiable: Eating a 0.0 from DeVonta Smith when carrying the deepest full-PPR bench WR corps in the league (Jakobi Meyers 23.8, Khalil Shakir 21.3, DJ Moore 20.0) cost us 23.8 points. Never let a compromised or inactive player touch the starting grid.",
+        "Three-RB Dominance Is Our Championship Identity: Chuba Hubbard (39.5 pts), James Cook III (26.7 pts), and Tony Pollard (24.8 pts) combined for 91.0 points. While our Week 13 mandate wanted Pollard benched, his 24.8-point bounce-back proved that elite workhorse RB volume in the FLEX remains lethal—meaning our path to optimal scoring is promoting Meyers/Shakir/Moore into the WR2 slot alongside Drake London.",
+        "Bench WR Resurgence Creates Playoff Matchup Leverage: With Jakobi Meyers (23.8), Khalil Shakir (21.3), and DJ Moore (20.0) all smashing projections by +7.9 to +11.3 points simultaneously, we no longer have to force volatile boom/bust receivers into WR2. We can play strict Vegas implied totals and slot cornerback matchups.",
+        "Don't Let Fluke D/ST Points Mask Process: The Jaguars D/ST scored 10.0 points (+3.2 over projection) after we failed to cut them for three straight weeks. Take the points and run, but do not trust a bottom-tier real-life defense against playoff-caliber offenses in Weeks 15-17."
+      ],
+      "next_week_priorities": [
+        "LOCK DOWN WR2 IMMEDIATELY: Bench DeVonta Smith until his role and health are 100% verified, and elevate Jakobi Meyers (23.8 pts) or Khalil Shakir (21.3 pts) directly into the starting WR2 slot next to Drake London while keeping Tony Pollard locked into the FLEX.",
+        "EXECUTE THE PLAYOFF D/ST STREAMING PIVOT: Cut Fernando Mendoza (10.34 pts, -11.2 vs. projection) or Dalton Kincaid (7.8 pts) along with Jaguars D/ST to lock in elite Week 15 and Week 16 defensive matchups facing backup quarterbacks and high-sack offensive lines.",
+        "PROTECT RB WORKHORSE INSURANCE: With our championship hopes riding on Chuba Hubbard, James Cook III, and Tony Pollard generating 91.0 combined points, use any remaining low-upside bench slot to stash high-grade RB handcuffs ahead of the Week 15 quarterfinals."
+      ],
+      "saved_at": "2026-12-15T07:01:30.513654-05:00"
+    },
+    "15": {
+      "week": 15,
+      "matchup_status": "FINAL",
+      "result": "WIN",
+      "user_score": 127.98,
+      "user_projected": 144.8,
+      "opponent_team_name": "Opponent",
+      "opponent_score": 0.0,
+      "opponent_projected": 0.0,
+      "score_margin": 128.0,
+      "optimal_lineup_points": 176.9,
+      "points_left_on_bench": 48.9,
+      "coach_game_summary": "A 128.0 to 0.0 walkover victory in Week 15 looks pretty on the scoreboard, whether it was a playoff bye week or an opponent waved the white flag, but a championship mastermind never lets a blowout mask sloppy operational execution! Let us talk accountability right out of the gate: in Week 10 we left 17.5 points on the bench, in Week 13 we left 12.9 points on the pine, and this week we left a staggering 48.9 points unplayed! We completely failed to execute our prior film room mandate of auditing bench receiver matchup pairings and verifying pre-kickoff active statuses, which resulted in starting a goose-egg in Drake London (0.0 pts) while Khalil Shakir (25.0 pts), Jordan Addison (23.6 pts), and DeVonta Smith (19.9 pts) threw a 68.5-point party on our bench. Thankfully, DJ Moore (29.3 pts) and Chuba Hubbard (26.0 pts) carried the starting unit on their backs, and starting T.J. Hockenson (15.2 pts) over Dalton Kincaid (1.6 pts) was a surgical tight end call. Enjoy advancing to Week 16, Mad Dawg, but know this: if we leave 48.9 points on the bench against a live heavyweight next week, our championship streak goes up in smoke. Clean up the lineup locks!",
+      "missed_opportunities": [
+        {
+          "bench_player": "Khalil Shakir",
+          "bench_points": 25.0,
+          "started_player": "Drake London",
+          "starter_points": 0.0,
+          "points_differential": 25.0,
+          "lesson": "A cardinal sin of championship management: taking a 0.0 in a starting WR slot while a high-floor PPR slot machine like Shakir drops 25.0 on the bench. Never leave a questionable or shadowed wideout in the lineup without locking in a healthy slot target monster."
+        },
+        {
+          "bench_player": "Jordan Addison",
+          "bench_points": 23.6,
+          "started_player": "Tony Pollard",
+          "starter_points": 17.8,
+          "points_differential": 5.8,
+          "lesson": "While Pollard delivered a respectable 17.8 points in the FLEX, we ignored our Week 13 mandate to monitor red-zone and deep-target spikes among our bench wideouts. Addison (+14.5 over projection) proved that explosive pass-catchers in dome/shootout environments out-scale volume grinders in full PPR."
+        },
+        {
+          "bench_player": "Fernando Mendoza",
+          "bench_points": 31.96,
+          "started_player": "Joe Burrow",
+          "starter_points": 20.18,
+          "points_differential": 11.78,
+          "lesson": "In Chips Ahoy's 6-point passing TD format, quarterback ceiling is everything. Starting Burrow is never a process error given his elite volume, but Mendoza's 31.96-point eruption (+15.3 over projection) proves we have nuclear QB leverage sitting in reserve if matchup script dictates a pivot."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Drake London",
+          "position": "WR",
+          "actual_points": 0.0,
+          "projected_points": 14.98,
+          "point_differential": -15.0,
+          "verdict_comment": "An unmitigated disaster. Taking a flat 0.0 against a 14.98-point projection in Week 15 will end your season 99 times out of 100. Whether due to late injury scratch or complete offensive disappearance, leaving London in the starting lineup over three 19+ point bench WRs is inexcusable."
+        },
+        {
+          "player_name": "Drew Stevens",
+          "position": "K",
+          "actual_points": 2.0,
+          "projected_points": 10.83,
+          "point_differential": -8.8,
+          "verdict_comment": "Projection systems handed Stevens a lofty 10.83 mark, and he gave us 2.0 points of pure misery. Stalled drives outside field goal range and game-script collapse turned our kicking slot into a black hole."
+        },
+        {
+          "player_name": "James Cook III",
+          "position": "RB",
+          "actual_points": 11.5,
+          "projected_points": 17.85,
+          "point_differential": -6.4,
+          "verdict_comment": "Cook fell 6.4 points short of his 17.85 projection as Buffalo leaned heavily into the aerial attack—evidenced by teammate Khalil Shakir dropping 25.0 points on our bench. Goal-line vulturing and pass-heavy script capped Cook's ceiling."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "DJ Moore",
+          "position": "WR",
+          "actual_points": 29.3,
+          "projected_points": 13.0,
+          "point_differential": 16.3,
+          "verdict_comment": "Moore was an absolute alpha wrecking ball, obliterating his 13.0-point projection by +16.3 points. When a primary target hog commands this level of perimeter and screen usage in a full PPR format, he single-handedly insulates your lineup from catastrophic goose eggs elsewhere."
+        },
+        {
+          "player_name": "Chuba Hubbard",
+          "position": "RB",
+          "actual_points": 26.0,
+          "projected_points": 21.97,
+          "point_differential": 4.0,
+          "verdict_comment": "Bell-cow volume remains king in December. Hubbard carried a heavy projection of 21.97 and still beat it by +4.0 points, dominating backfield touches, pass-down snaps, and goal-line opportunities to anchor our RB room."
+        },
+        {
+          "player_name": "T.J. Hockenson",
+          "position": "TE",
+          "actual_points": 15.2,
+          "projected_points": 11.66,
+          "point_differential": 3.5,
+          "verdict_comment": "Starting Hockenson over bench option Dalton Kincaid (1.6 pts) netted a massive +13.6-point positional advantage. Hockenson exploited middle-of-the-field zone coverage and delivered elite chain-moving PPR reliability."
+        }
+      ],
+      "lessons_learned": [
+        "Zero tolerance for goose-egg risk in the playoffs: Verify final inactive lists 90 minutes prior to kickoff and never start a compromised or low-floor WR when three elite PPR receivers (Shakir, Addison, DeVonta Smith) are healthy on the bench.",
+        "Full PPR FLEX optimization favors high-target wide receivers over touchdown-dependent running backs when Vegas implied totals project high-tempo passing scripts.",
+        "Intra-team correlation awareness: When James Cook III underperforms due to a pass-heavy Buffalo script, Khalil Shakir absorbs that exact short-area target volume (25.0 pts). Use team usage trees to balance lineup floor.",
+        "Kicker projections above 10 points are a mirage if the offensive line cannot sustain drives into the scoring zone; stream kickers strictly attached to top-10 red-zone offenses playing indoors or in calm weather."
+      ],
+      "next_week_priorities": [
+        "Immediately remove Drake London from the starting WR slot and promote Khalil Shakir or Jordan Addison/DeVonta Smith based on Week 16 Vegas implied team totals and cornerback matchups.",
+        "Cut bait on kicker Drew Stevens (2.0 pts) on the Tuesday night waiver wire and claim a high-floor kicker attached to a heavy Week 16 home favorite or dome matchup.",
+        "Cut dead-weight bench assets like Jakobi Meyers (0.0 pts) and Dalton Kincaid (1.6 pts) to stash elite Week 16/17 defensive streamers or high-upside RB handcuffs to block semi-final opponents."
+      ],
+      "saved_at": "2026-12-22T07:01:16.769375-05:00"
+    },
+    "16": {
+      "week": 16,
+      "matchup_status": "FINAL",
+      "result": "LOSS",
+      "user_score": 118.44,
+      "user_projected": 139.1,
+      "opponent_team_name": "Adam Schefter's Source",
+      "opponent_score": 130.48,
+      "opponent_projected": 128.3,
+      "score_margin": -12.0,
+      "optimal_lineup_points": 161.7,
+      "points_left_on_bench": 43.3,
+      "coach_game_summary": "This 130.5 to 118.4 semifinal loss to Adam Schefter's Source is a self-inflicted wound that will sting all offseason, because our roster had 161.7 points of optimal firepower sitting right in front of us. Let's look at the accountability tape first: we deserve credit for executing several Week 15 directives—we successfully pulled Drake London's 0.0 out of the starting lineup, dumped Drew Stevens for Matt Gay (who delivered a solid 10.0 points), and locked in the Saints D/ST streamer for a massive 13.0-point ceiling performance. Keeping Jakobi Meyers on the roster rather than cutting him also paid dividends with 15.6 points in the WR slot. However, we completely violated our core championship principles at Quarterback and Wide Receiver. In a 6-point passing TD format, benching an elite, battle-tested passing king like Joe Burrow (29.48 points) to chase a 25.4-point projection on Fernando Mendoza (11.24 points—the exact same burner who tanked in Week 14 with 10.34 points) single-handedly cost us 18.24 points and the entire matchup. Furthermore, we ignored the explicit Week 15 lesson on Buffalo's intra-team target correlation: when James Cook III was held somewhat in check (13.6 points), Khalil Shakir once again erupted on our bench for 23.3 points while we started DeVonta Smith (7.4 points). Leaving 43.3 points on the pine in the fantasy semifinals is unacceptable execution.",
+      "missed_opportunities": [
+        {
+          "bench_player": "Joe Burrow",
+          "bench_points": 29.48,
+          "started_player": "Fernando Mendoza",
+          "starter_points": 11.24,
+          "points_differential": 18.24,
+          "lesson": "In a 6-point passing TD league, never bench an elite, high-volume pocket passer like Joe Burrow for a volatile projection play. Simply starting Burrow flips our 12.0-point defeat into a 6.24-point victory."
+        },
+        {
+          "bench_player": "Khalil Shakir",
+          "bench_points": 23.3,
+          "started_player": "DeVonta Smith",
+          "starter_points": 7.4,
+          "points_differential": 15.9,
+          "lesson": "For the third consecutive week, Khalil Shakir's elite full-PPR slot usage (21.3, 25.0, and now 23.3 points) decayed on our bench while we started DeVonta Smith (7.4 pts). Trust consistent, high-completion-percentage slot volume over boom/bust perimeter threats."
+        },
+        {
+          "bench_player": "Dalton Kincaid",
+          "bench_points": 18.1,
+          "started_player": "T.J. Hockenson",
+          "starter_points": 9.4,
+          "points_differential": 8.7,
+          "lesson": "Buffalo's passing attack funneled targets strictly to the middle of the field via Shakir and Kincaid (18.1 pts), whereas Hockenson was capped by red-zone inefficiency and target competition."
+        }
+      ],
+      "busts": [
+        {
+          "player_name": "Fernando Mendoza",
+          "position": "QB",
+          "actual_points": 11.24,
+          "projected_points": 25.4,
+          "point_differential": -14.2,
+          "verdict_comment": "An absolute lineup torpedo. Projected for an elite 25.4 points, Mendoza collapsed under pressure and failed to convert red-zone drives into passing touchdowns—repeating his Week 14 dud (10.34 pts) and sinking our title shot in a 6-pt passing TD format."
+        },
+        {
+          "player_name": "DeVonta Smith",
+          "position": "WR",
+          "actual_points": 7.4,
+          "projected_points": 15.09,
+          "point_differential": -7.7,
+          "verdict_comment": "When Philadelphia's offense Bogarted touches on the ground and to the primary perimeter read, Smith was starved of high-value targets, turning a 15.09-point projection into a matchup-losing 7.4-point dud."
+        }
+      ],
+      "game_balls": [
+        {
+          "player_name": "Saints D/ST",
+          "position": "D/ST",
+          "actual_points": 13.0,
+          "projected_points": 7.74,
+          "point_differential": 5.3,
+          "verdict_comment": "Streaming perfection. Following through on our defensive streaming directive delivered a +5.3 point differential over projection, neutralizing the opponent's offensive rhythm and giving our lineup a championship-caliber defensive floor."
+        },
+        {
+          "player_name": "Jakobi Meyers",
+          "position": "WR",
+          "actual_points": 15.6,
+          "projected_points": 11.54,
+          "point_differential": 4.1,
+          "verdict_comment": "After bouncing back from a Week 15 zero, Meyers proved why high-target-share possession receivers are gold in Full PPR. He commanded intermediate volume all afternoon and beat his projection by over 4 points."
+        },
+        {
+          "player_name": "Tony Pollard",
+          "position": "RB",
+          "actual_points": 20.5,
+          "projected_points": 22.08,
+          "point_differential": -1.6,
+          "verdict_comment": "Even though he finished slightly under a massive 22.08 projection, dropping 20.5 points out of the FLEX spot validates our Three-RB workhorse identity alongside Chuba Hubbard (17.7 pts). Guaranteed bell-cow touches remain the ultimate stabilizer."
+        }
+      ],
+      "lessons_learned": [
+        "6-Point Passing TD Format Rule Is Absolute: High-floor, high-touchdown passers like Joe Burrow (29.48 pts) must never be benched for bloated algorithmic projections on erratic options like Fernando Mendoza (11.24 pts).",
+        "Stop Ignoring Multi-Week PPR Target Trends: Khalil Shakir has now posted 21.3, 25.0, and 23.3 points across Weeks 14-16. When a slot receiver commands that level of short-area PPR volume paired with James Cook III, he is a mandatory weekly starter.",
+        "Kickers and D/ST Streaming Execution Works: Upgrading from Drew Stevens (2.0 pts) to Matt Gay (10.0 pts) and deploying Saints D/ST (13.0 pts) added +16.0 points to our specialist slots compared to prior struggles—proving our streaming process is sharp when followed."
+      ],
+      "next_week_priorities": [
+        "LOCK JOE BURROW AND KHALIL SHAKIR INTO THE WEEK 17 STARTING GRID IMMEDIATELY: No more overthinking projections. Burrow is our unquestioned QB1 and Shakir replaces DeVonta Smith in the starting WR slot.",
+        "CUT FERNANDO MENDOZA AND DRAKE LONDON (0.0 PTS): Clear out unreliable projection traps and inactive dead weight on Tuesday night waivers to secure the top Week 17 D/ST streamer and block our final opponent.",
+        "EVALUATE DALTON KINCAID VS. T.J. HOCKENSON BY VEGAS IMPLIED TOTALS: After Kincaid erupted for 18.1 points (+10.4 vs projection), compare Buffalo's Week 17 passing script against Minnesota's before locking in the TE slot."
+      ],
+      "saved_at": "2026-12-29T07:01:13.590876-05:00"
+    }
+  }
+}
